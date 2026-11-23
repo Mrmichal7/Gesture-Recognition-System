@@ -7,4 +7,4 @@ py -3.14 -m venv .venv
 
 pip install -r requirements.txt
 
-python podglad_kamery.py
+python demo_palcow.py
