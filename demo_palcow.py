@@ -33,7 +33,7 @@ from hand_detector import HandDetector
 from gesture_recognizer import GestureRecognizer
 
 # Ustaw na True, jeśli w demo_detekcji.py prawa ręka była opisywana jako lewa
-ZAMIEN_REKI = False
+ZAMIEN_REKI = True
 
 # Progi z gesture_recognizer.py (do wizualizacji)
 PROG_PIESC = 0.35

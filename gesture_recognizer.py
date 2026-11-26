@@ -97,7 +97,7 @@ class GestureRecognizer:
         
         Args:
             landmarks: Lista punktów kluczowych dłoni
-            hand_type: Typ dłoni - "Right" lub "Left"
+            hand_type: Typ dłoni - nieużywany od poprawki kciuka, zachowany dla zgodności
             hand_scale: Skala dłoni do normalizacji progów
         """
         fingers_up = 0
@@ -105,19 +105,11 @@ class GestureRecognizer:
         pip_ids = [3, 6, 10, 14, 18]
         
         # Dynamiczne progi jako procent rozmiaru dłoni
-        thumb_threshold = hand_scale * 0.4   # ~40% rozmiaru dłoni dla kciuka
         finger_threshold = hand_scale * 0.15  # ~15% rozmiaru dłoni dla palców
-        
-        # Kciuk - różny warunek w zależności od ręki
-        thumb_tip = landmarks[tip_ids[0]]
-        thumb_mcp = landmarks[1]
-        
-        if hand_type == "Right":
-            if thumb_tip['x'] > thumb_mcp['x'] + thumb_threshold:
-                fingers_up += 1
-        else:  # Left
-            if thumb_tip['x'] < thumb_mcp['x'] - thumb_threshold:
-                fingers_up += 1
+
+        # Kciuk - warunek niezależny od ręki i orientacji dłoni
+        if self._is_thumb_extended(landmarks, hand_scale):
+            fingers_up += 1
         
         # Pozostałe palce - dynamiczny próg
         for i in range(1, 5):
@@ -132,7 +124,7 @@ class GestureRecognizer:
         
         Args:
             landmarks: Lista punktów kluczowych dłoni
-            hand_type: Typ dłoni - "Right" lub "Left"
+            hand_type: Typ dłoni - nieużywany od poprawki kciuka, zachowany dla zgodności
             hand_scale: Skala dłoni do normalizacji progów
         """
         fingers = []
@@ -140,15 +132,10 @@ class GestureRecognizer:
         pip_ids = [3, 6, 10, 14, 18]
         
         # Dynamiczne progi
-        thumb_threshold = hand_scale * 0.4
         finger_threshold = hand_scale * 0.15
-        
-        # Kciuk - różny warunek w zależności od ręki
-        thumb_mcp = landmarks[1]
-        if hand_type == "Right":
-            fingers.append(landmarks[tip_ids[0]]['x'] > thumb_mcp['x'] + thumb_threshold)
-        else:  # Left
-            fingers.append(landmarks[tip_ids[0]]['x'] < thumb_mcp['x'] - thumb_threshold)
+
+        # Kciuk - warunek niezależny od ręki i orientacji dłoni
+        fingers.append(self._is_thumb_extended(landmarks, hand_scale))
         
         # Pozostałe palce
         for i in range(1, 5):
@@ -156,6 +143,39 @@ class GestureRecognizer:
         
         return fingers
     
+    def _is_thumb_extended(self, landmarks, hand_scale=100.0):
+        """
+        Sprawdza czy kciuk jest wyprostowany (odchylony od dłoni).
+
+        Kierunek "na zewnątrz dłoni" wyznaczany jest z dłoni, a nie z typu ręki:
+        wektor od podstawy małego palca (punkt 17) do podstawy palca
+        wskazującego (punkt 5) zawsze wskazuje stronę kciuka - niezależnie od
+        tego, czy do kamery zwrócone jest wnętrze czy grzbiet dłoni, oraz od
+        obrotu dłoni (np. kciuk w górę przy dłoni ustawionej bokiem).
+
+        Kciuk jest wyprostowany, gdy jego czubek (4) jest przesunięty względem
+        podstawy kciuka (1) w tym kierunku o co najmniej 40% skali dłoni.
+        Dla dłoni ustawionej pionowo wnętrzem do kamery warunek jest
+        równoważny poprzedniemu porównaniu współrzędnych x.
+        """
+        thumb_tip = landmarks[4]
+        thumb_mcp = landmarks[1]
+        index_mcp = landmarks[5]
+        pinky_mcp = landmarks[17]
+
+        # Kierunek w poprzek dłoni, w stronę kciuka (wektor jednostkowy)
+        dx = index_mcp['x'] - pinky_mcp['x']
+        dy = index_mcp['y'] - pinky_mcp['y']
+        length = math.hypot(dx, dy)
+        if length < 1e-6:
+            return False
+        ux, uy = dx / length, dy / length
+
+        # Rzut przesunięcia czubka kciuka na ten kierunek
+        offset = (thumb_tip['x'] - thumb_mcp['x']) * ux + (thumb_tip['y'] - thumb_mcp['y']) * uy
+
+        return offset > hand_scale * 0.4
+
     def _is_victory_sign(self, landmarks, fingers_status):
         """Sprawdza czy to znak Victory"""
         if not (fingers_status[1] and fingers_status[2]):

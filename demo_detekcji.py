@@ -31,7 +31,7 @@ import cv2
 
 from hand_detector import HandDetector
 
-ZAMIEN_REKI = False
+ZAMIEN_REKI = True
 
 
 def narysuj_numery(frame, landmarks):
