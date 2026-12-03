@@ -28,10 +28,20 @@ class MouseMode:
     Tryb włącza się gestem "Jeden palec" i trwa, dopóki środkowy, serdeczny
     i mały palec są zgięte. Dzięki temu szczypnięcie (przy którym palec
     wskazujący się zgina) nie wyłącza trybu myszy.
+
+    Kursor wskazuje czubek palca wskazującego (punkt 8). Pozycja kursora to
+    podstawa palca (punkt 5) plus przesunięcie od podstawy do czubka:
+      - ruch całej dłoni przesuwa kursor natychmiast,
+      - samo zginanie palca jest śledzone z wygładzeniem (SLEDZENIE_PALCA).
+    Przy szczypnięciu palec zgina się szybko w stronę kciuka, więc kursor
+    prawie się nie przesuwa. Gdy kciuk jest blisko palca, przesunięcie jest
+    zamrażane ("kotwica") - kliknięcie trafia tam, gdzie celował użytkownik,
+    a przeciąganie działa dalej (kursor podąża za podstawą palca).
+    W spoczynku kursor wraca dokładnie na czubek palca.
     """
 
     # Strefa aktywna kadru (współrzędne znormalizowane) mapowana na cały ekran
-    STREFA = (0.20, 0.15, 0.80, 0.70)  # x0, y0, x1, y1
+    STREFA = (0.20, 0.10, 0.80, 0.60)  # x0, y0, x1, y1
 
     # Wygładzanie wykładnicze: 0 - kursor stoi, 1 - brak wygładzania
     WSPOLCZYNNIK_WYGLADZANIA = 0.3
@@ -41,20 +51,32 @@ class MouseMode:
     PROG_PUSZCZENIA = 0.45     # powyżej - puszczenie
     CZAS_PRZECIAGANIA = 0.4    # s; dłuższe przytrzymanie = przeciąganie
 
+    # Śledzenie zginania palca: jaka część różnicy jest nadrabiana w jednej klatce
+    SLEDZENIE_PALCA = 0.12
+
+    # Kotwica: poniżej tej odległości kciuk-wskazujący przesunięcie czubka
+    # palca jest zamrażane; powyżej drugiego progu śledzenie wraca
+    PROG_KOTWICY = 0.60
+    PROG_ZWOLNIENIA_KOTWICY = 0.70
+
     def __init__(self):
+        self.reset()
+
+    def reset(self):
         self.aktywny = False
         self.kursor = None          # wygładzona pozycja kursora (0-1, 0-1) na ekranie
         self.punkt_kadru = None     # śledzony punkt dłoni w kadrze (0-1, 0-1)
         self.szczypniecie = False
         self.t_szczypniecia = 0.0
         self.odleglosc = None       # odległość kciuk-wskazujący / skala dłoni
+        self.kotwica = False        # czy przesunięcie czubka palca jest zamrożone
+        self.przesuniecie_palca = None  # wektor podstawa -> czubek palca (w ekranie)
+        self.cel = None             # ostatni cel kursora (przed wygładzeniem)
 
-    def reset(self):
-        self.aktywny = False
-        self.kursor = None
-        self.punkt_kadru = None
-        self.szczypniecie = False
-        self.odleglosc = None
+    def _mapuj(self, p):
+        """Punkt dłoni -> współrzędne ekranu (0-1) przez strefę aktywną (bez obcięcia)."""
+        x0, y0, x1, y1 = self.STREFA
+        return ((p['norm_x'] - x0) / (x1 - x0), (p['norm_y'] - y0) / (y1 - y0))
 
     def update(self, landmarks, gest, palce, skala, t):
         """
@@ -68,8 +90,7 @@ class MouseMode:
             t: czas w sekundach
 
         Returns:
-            str | None: zdarzenie "Klikniecie", "Przeciaganie start",
-                        "Puszczenie" albo None
+            str | None: zdarzenie "Klikniecie", "Puszczenie" albo None
         """
         if any(palce[2:5]):
             # Wyprostowany środkowy, serdeczny lub mały palec kończy tryb myszy
@@ -83,13 +104,32 @@ class MouseMode:
         if not self.aktywny:
             return None
 
-        # Kursor prowadzony za podstawą palca wskazującego (punkt 5) -
-        # prawie nie rusza się przy szczypnięciu, więc kliknięcie nie przesuwa kursora
-        p = landmarks[5]
-        self.punkt_kadru = (p['norm_x'], p['norm_y'])
-        x0, y0, x1, y1 = self.STREFA
-        cel = (min(max((p['norm_x'] - x0) / (x1 - x0), 0.0), 1.0),
-               min(max((p['norm_y'] - y0) / (y1 - y0), 0.0), 1.0))
+        czubek, podstawa = landmarks[8], landmarks[5]
+        self.odleglosc = _odleglosc(landmarks[4], czubek) / skala
+
+        # Kotwica: kciuk blisko palca - zamrożenie przesunięcia czubka palca
+        if not self.kotwica and self.odleglosc < self.PROG_KOTWICY:
+            self.kotwica = True
+        elif self.kotwica and not self.szczypniecie and self.odleglosc > self.PROG_ZWOLNIENIA_KOTWICY:
+            self.kotwica = False
+
+        bx, by = self._mapuj(podstawa)
+        cx, cy = self._mapuj(czubek)
+        if self.przesuniecie_palca is None:
+            self.przesuniecie_palca = (cx - bx, cy - by)
+        elif not self.kotwica:
+            k = self.SLEDZENIE_PALCA
+            ox, oy = self.przesuniecie_palca
+            self.przesuniecie_palca = (ox + k * (cx - bx - ox), oy + k * (cy - by - oy))
+
+        ox, oy = self.przesuniecie_palca
+        cel = (bx + ox, by + oy)
+        self.punkt_kadru = (czubek['norm_x'], czubek['norm_y'])
+
+        cel = (min(max(cel[0], 0.0), 1.0), min(max(cel[1], 0.0), 1.0))
+        self.cel = cel
+
+        # Wygładzanie wykładnicze
         if self.kursor is None:
             self.kursor = cel
         else:
@@ -98,7 +138,6 @@ class MouseMode:
                            self.kursor[1] + a * (cel[1] - self.kursor[1]))
 
         # Szczypnięcie z histerezą
-        self.odleglosc = _odleglosc(landmarks[4], landmarks[8]) / skala
         if not self.szczypniecie and self.odleglosc < self.PROG_SZCZYPNIECIA:
             self.szczypniecie = True
             self.t_szczypniecia = t
@@ -107,6 +146,10 @@ class MouseMode:
             self.szczypniecie = False
             return "Puszczenie"
         return None
+
+    def zakotwiczony(self):
+        """Czy kursor jest zatrzymany przed kliknięciem (do wyświetlania)."""
+        return self.kotwica
 
     def przeciaganie(self, t):
         """Czy szczypnięcie trwa na tyle długo, że jest przeciąganiem."""
@@ -124,6 +167,11 @@ class SwipeDetector:
 
     Krótka utrata dłoni (rozmycie przy szybkim ruchu) nie przerywa śledzenia -
     stare punkty są usuwane tylko na podstawie czasu.
+
+    Strefy kadru: przesunięcie w prawo musi skończyć się w prawej strefie,
+    a w lewo - w lewej. Powrót ręki do środka po przesunięciu kończy się
+    w pasie środkowym, więc nie jest rozpoznawany jako przesunięcie
+    w przeciwną stronę.
     """
 
     OKNO_S = 0.5             # okno czasu analizy ruchu
@@ -131,7 +179,8 @@ class SwipeDetector:
     MAX_PIONOWO = 0.7        # ruch pionowy maks. 70% poziomego
     MIN_PALCOW = 3           # dłoń "otwarta" = min. 3 wyprostowane palce
     MIN_UDZIAL_OTWARTEJ = 0.5  # w min. połowie klatek okna
-    PRZERWA_S = 0.8          # minimalny odstęp między przesunięciami
+    PRZERWA_S = 0.6          # minimalny odstęp między przesunięciami
+    STREFA_SRODKA = 0.10     # pas środkowy: od 0.5 - 0.10 do 0.5 + 0.10 szerokości kadru
     PROG_SZYBKIEGO_RUCHU = 0.9  # prędkość (szerokości kadru / s)
     PROG_PROBY = 0.08        # od takiego ruchu zapisywana jest nieudana próba
 
@@ -205,6 +254,10 @@ class SwipeDetector:
             powod = f"za krotki lub za wolny ruch ({abs(dx):.2f} < {self.MIN_DYSTANS})"
         elif abs(dy) > self.MAX_PIONOWO * abs(dx):
             powod = "ruch za bardzo ukosny"
+        elif dx > 0 and x < 0.5 + self.STREFA_SRODKA:
+            powod = "ruch nie dotarl do prawej strefy (powrot do srodka?)"
+        elif dx < 0 and x > 0.5 - self.STREFA_SRODKA:
+            powod = "ruch nie dotarl do lewej strefy (powrot do srodka?)"
         elif udzial_otwartej < self.MIN_UDZIAL_OTWARTEJ:
             powod = f"dlon nie byla otwarta ({udzial_otwartej:.0%} klatek)"
         else:

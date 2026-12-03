@@ -54,7 +54,7 @@ GESTY = {
     "Kciuk w dol": ("Kciuk w dol", "Glosnosc -"),
     "Piesc": ("Piesc", "Pauza / wznow"),
     "OK Sign": ("OK", "Zrzut ekranu"),
-    "Otwarta dlon": ("Otwarta dlon", "Nastepny utwor"),
+    "Otwarta dlon": ("Otwarta dlon", "Brak (neutralny)"),
 }
 
 # Gesty rozszerzone (dynamic_gestures.py) -> (opis, akcja)
@@ -68,7 +68,7 @@ NOWE_GESTY = {
 WSZYSTKIE = {**GESTY, **NOWE_GESTY}
 
 # Gesty jednorazowe - wstrzymywane przy szybkim ruchu dłoni
-JEDNORAZOWE = {"Piesc", "OK Sign", "Otwarta dlon"}
+JEDNORAZOWE = {"Piesc", "OK Sign"}
 
 CZAS_WYSWIETLANIA_S = 0.8   # jak długo pokazywać przesunięcie na ekranie
 
@@ -175,7 +175,8 @@ def narysuj_mysz(frame, mysz, t):
                 cv2.FONT_HERSHEY_SIMPLEX, 0.5, POMARANCZOWY, 1)
     if mysz.punkt_kadru:
         px, py = int(mysz.punkt_kadru[0] * w), int(mysz.punkt_kadru[1] * h)
-        cv2.circle(frame, (px, py), 9, POMARANCZOWY, -1)
+        kolor = CZERWONY if mysz.szczypniecie else (ZOLTY if mysz.zakotwiczony() else POMARANCZOWY)
+        cv2.circle(frame, (px, py), 9, kolor, -1)
         cv2.circle(frame, (px, py), 9, BIALY, 2)
 
     # Miniatura ekranu z wygładzonym kursorem
@@ -243,6 +244,13 @@ def narysuj_diagnostyke(frame, przesuniecie, utracone, aktywna):
         dx, powod = przesuniecie.nieudana
         cv2.putText(frame, f"Ostatnia proba ({dx:+.2f}): {powod}", (x0 + 10, y0 + 118),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.5, POMARANCZOWY, 1)
+
+    # Granice stref przesunięcia (przerywane linie)
+    m = SwipeDetector.STREFA_SRODKA
+    for x in (0.5 - m, 0.5 + m):
+        px = int(x * w)
+        for y in range(270, h - 190, 24):
+            cv2.line(frame, (px, y), (px, y + 12), POMARANCZOWY, 2)
 
     # Ślad nadgarstka z ostatnich OKNO_S sekund (na wierzchu panelu)
     punkty = [(int(px * w), int(py * h)) for _, px, py, _ in przesuniecie.historia]
