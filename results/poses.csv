@@ -1,0 +1,641 @@
+gesture,hand,side,rotation,distance,thumb_rule,thumb_correct,predicted,gesture_correct
+Otwarta dlon,Right,palm,-20,near,old,0,Otwarta dlon,1
+Otwarta dlon,Right,palm,-20,near,new,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,-20,far,old,0,Otwarta dlon,1
+Otwarta dlon,Right,palm,-20,far,new,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,-10,near,old,0,Otwarta dlon,1
+Otwarta dlon,Right,palm,-10,near,new,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,-10,far,old,0,Otwarta dlon,1
+Otwarta dlon,Right,palm,-10,far,new,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,0,near,old,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,0,near,new,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,0,far,old,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,0,far,new,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,10,near,old,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,10,near,new,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,10,far,old,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,10,far,new,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,20,near,old,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,20,near,new,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,20,far,old,1,Otwarta dlon,1
+Otwarta dlon,Right,palm,20,far,new,1,Otwarta dlon,1
+Otwarta dlon,Right,back,-20,near,old,0,Otwarta dlon,1
+Otwarta dlon,Right,back,-20,near,new,1,Otwarta dlon,1
+Otwarta dlon,Right,back,-20,far,old,0,Otwarta dlon,1
+Otwarta dlon,Right,back,-20,far,new,1,Otwarta dlon,1
+Otwarta dlon,Right,back,-10,near,old,0,Otwarta dlon,1
+Otwarta dlon,Right,back,-10,near,new,1,Otwarta dlon,1
+Otwarta dlon,Right,back,-10,far,old,0,Otwarta dlon,1
+Otwarta dlon,Right,back,-10,far,new,1,Otwarta dlon,1
+Otwarta dlon,Right,back,0,near,old,0,Otwarta dlon,1
+Otwarta dlon,Right,back,0,near,new,1,Otwarta dlon,1
+Otwarta dlon,Right,back,0,far,old,0,Otwarta dlon,1
+Otwarta dlon,Right,back,0,far,new,1,Otwarta dlon,1
+Otwarta dlon,Right,back,10,near,old,0,Otwarta dlon,1
+Otwarta dlon,Right,back,10,near,new,1,Otwarta dlon,1
+Otwarta dlon,Right,back,10,far,old,0,Otwarta dlon,1
+Otwarta dlon,Right,back,10,far,new,1,Otwarta dlon,1
+Otwarta dlon,Right,back,20,near,old,0,Otwarta dlon,1
+Otwarta dlon,Right,back,20,near,new,1,Otwarta dlon,1
+Otwarta dlon,Right,back,20,far,old,0,Otwarta dlon,1
+Otwarta dlon,Right,back,20,far,new,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,-20,near,old,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,-20,near,new,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,-20,far,old,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,-20,far,new,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,-10,near,old,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,-10,near,new,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,-10,far,old,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,-10,far,new,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,0,near,old,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,0,near,new,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,0,far,old,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,0,far,new,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,10,near,old,0,Otwarta dlon,1
+Otwarta dlon,Left,palm,10,near,new,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,10,far,old,0,Otwarta dlon,1
+Otwarta dlon,Left,palm,10,far,new,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,20,near,old,0,Otwarta dlon,1
+Otwarta dlon,Left,palm,20,near,new,1,Otwarta dlon,1
+Otwarta dlon,Left,palm,20,far,old,0,Otwarta dlon,1
+Otwarta dlon,Left,palm,20,far,new,1,Otwarta dlon,1
+Otwarta dlon,Left,back,-20,near,old,0,Otwarta dlon,1
+Otwarta dlon,Left,back,-20,near,new,1,Otwarta dlon,1
+Otwarta dlon,Left,back,-20,far,old,0,Otwarta dlon,1
+Otwarta dlon,Left,back,-20,far,new,1,Otwarta dlon,1
+Otwarta dlon,Left,back,-10,near,old,0,Otwarta dlon,1
+Otwarta dlon,Left,back,-10,near,new,1,Otwarta dlon,1
+Otwarta dlon,Left,back,-10,far,old,0,Otwarta dlon,1
+Otwarta dlon,Left,back,-10,far,new,1,Otwarta dlon,1
+Otwarta dlon,Left,back,0,near,old,0,Otwarta dlon,1
+Otwarta dlon,Left,back,0,near,new,1,Otwarta dlon,1
+Otwarta dlon,Left,back,0,far,old,0,Otwarta dlon,1
+Otwarta dlon,Left,back,0,far,new,1,Otwarta dlon,1
+Otwarta dlon,Left,back,10,near,old,0,Otwarta dlon,1
+Otwarta dlon,Left,back,10,near,new,1,Otwarta dlon,1
+Otwarta dlon,Left,back,10,far,old,0,Otwarta dlon,1
+Otwarta dlon,Left,back,10,far,new,1,Otwarta dlon,1
+Otwarta dlon,Left,back,20,near,old,0,Otwarta dlon,1
+Otwarta dlon,Left,back,20,near,new,1,Otwarta dlon,1
+Otwarta dlon,Left,back,20,far,old,0,Otwarta dlon,1
+Otwarta dlon,Left,back,20,far,new,1,Otwarta dlon,1
+Piesc,Right,palm,-20,near,old,1,Piesc,1
+Piesc,Right,palm,-20,near,new,1,Piesc,1
+Piesc,Right,palm,-20,far,old,1,Piesc,1
+Piesc,Right,palm,-20,far,new,1,Piesc,1
+Piesc,Right,palm,-10,near,old,1,Piesc,1
+Piesc,Right,palm,-10,near,new,1,Piesc,1
+Piesc,Right,palm,-10,far,old,1,Piesc,1
+Piesc,Right,palm,-10,far,new,1,Piesc,1
+Piesc,Right,palm,0,near,old,1,Piesc,1
+Piesc,Right,palm,0,near,new,1,Piesc,1
+Piesc,Right,palm,0,far,old,1,Piesc,1
+Piesc,Right,palm,0,far,new,1,Piesc,1
+Piesc,Right,palm,10,near,old,1,Piesc,1
+Piesc,Right,palm,10,near,new,1,Piesc,1
+Piesc,Right,palm,10,far,old,1,Piesc,1
+Piesc,Right,palm,10,far,new,1,Piesc,1
+Piesc,Right,palm,20,near,old,1,Piesc,1
+Piesc,Right,palm,20,near,new,1,Piesc,1
+Piesc,Right,palm,20,far,old,1,Piesc,1
+Piesc,Right,palm,20,far,new,1,Piesc,1
+Piesc,Right,back,-20,near,old,1,Piesc,1
+Piesc,Right,back,-20,near,new,1,Piesc,1
+Piesc,Right,back,-20,far,old,1,Piesc,1
+Piesc,Right,back,-20,far,new,1,Piesc,1
+Piesc,Right,back,-10,near,old,1,Piesc,1
+Piesc,Right,back,-10,near,new,1,Piesc,1
+Piesc,Right,back,-10,far,old,1,Piesc,1
+Piesc,Right,back,-10,far,new,1,Piesc,1
+Piesc,Right,back,0,near,old,1,Piesc,1
+Piesc,Right,back,0,near,new,1,Piesc,1
+Piesc,Right,back,0,far,old,1,Piesc,1
+Piesc,Right,back,0,far,new,1,Piesc,1
+Piesc,Right,back,10,near,old,1,Piesc,1
+Piesc,Right,back,10,near,new,1,Piesc,1
+Piesc,Right,back,10,far,old,1,Piesc,1
+Piesc,Right,back,10,far,new,1,Piesc,1
+Piesc,Right,back,20,near,old,1,Piesc,1
+Piesc,Right,back,20,near,new,1,Piesc,1
+Piesc,Right,back,20,far,old,1,Piesc,1
+Piesc,Right,back,20,far,new,1,Piesc,1
+Piesc,Left,palm,-20,near,old,1,Piesc,1
+Piesc,Left,palm,-20,near,new,1,Piesc,1
+Piesc,Left,palm,-20,far,old,1,Piesc,1
+Piesc,Left,palm,-20,far,new,1,Piesc,1
+Piesc,Left,palm,-10,near,old,1,Piesc,1
+Piesc,Left,palm,-10,near,new,1,Piesc,1
+Piesc,Left,palm,-10,far,old,1,Piesc,1
+Piesc,Left,palm,-10,far,new,1,Piesc,1
+Piesc,Left,palm,0,near,old,1,Piesc,1
+Piesc,Left,palm,0,near,new,1,Piesc,1
+Piesc,Left,palm,0,far,old,1,Piesc,1
+Piesc,Left,palm,0,far,new,1,Piesc,1
+Piesc,Left,palm,10,near,old,1,Piesc,1
+Piesc,Left,palm,10,near,new,1,Piesc,1
+Piesc,Left,palm,10,far,old,1,Piesc,1
+Piesc,Left,palm,10,far,new,1,Piesc,1
+Piesc,Left,palm,20,near,old,1,Piesc,1
+Piesc,Left,palm,20,near,new,1,Piesc,1
+Piesc,Left,palm,20,far,old,1,Piesc,1
+Piesc,Left,palm,20,far,new,1,Piesc,1
+Piesc,Left,back,-20,near,old,1,Piesc,1
+Piesc,Left,back,-20,near,new,1,Piesc,1
+Piesc,Left,back,-20,far,old,1,Piesc,1
+Piesc,Left,back,-20,far,new,1,Piesc,1
+Piesc,Left,back,-10,near,old,1,Piesc,1
+Piesc,Left,back,-10,near,new,1,Piesc,1
+Piesc,Left,back,-10,far,old,1,Piesc,1
+Piesc,Left,back,-10,far,new,1,Piesc,1
+Piesc,Left,back,0,near,old,1,Piesc,1
+Piesc,Left,back,0,near,new,1,Piesc,1
+Piesc,Left,back,0,far,old,1,Piesc,1
+Piesc,Left,back,0,far,new,1,Piesc,1
+Piesc,Left,back,10,near,old,1,Piesc,1
+Piesc,Left,back,10,near,new,1,Piesc,1
+Piesc,Left,back,10,far,old,1,Piesc,1
+Piesc,Left,back,10,far,new,1,Piesc,1
+Piesc,Left,back,20,near,old,1,Piesc,1
+Piesc,Left,back,20,near,new,1,Piesc,1
+Piesc,Left,back,20,far,old,1,Piesc,1
+Piesc,Left,back,20,far,new,1,Piesc,1
+Jeden palec,Right,palm,-20,near,old,1,Jeden palec,1
+Jeden palec,Right,palm,-20,near,new,1,Jeden palec,1
+Jeden palec,Right,palm,-20,far,old,1,Jeden palec,1
+Jeden palec,Right,palm,-20,far,new,1,Jeden palec,1
+Jeden palec,Right,palm,-10,near,old,1,Jeden palec,1
+Jeden palec,Right,palm,-10,near,new,1,Jeden palec,1
+Jeden palec,Right,palm,-10,far,old,1,Jeden palec,1
+Jeden palec,Right,palm,-10,far,new,1,Jeden palec,1
+Jeden palec,Right,palm,0,near,old,1,Jeden palec,1
+Jeden palec,Right,palm,0,near,new,1,Jeden palec,1
+Jeden palec,Right,palm,0,far,old,1,Jeden palec,1
+Jeden palec,Right,palm,0,far,new,1,Jeden palec,1
+Jeden palec,Right,palm,10,near,old,1,Jeden palec,1
+Jeden palec,Right,palm,10,near,new,1,Jeden palec,1
+Jeden palec,Right,palm,10,far,old,1,Jeden palec,1
+Jeden palec,Right,palm,10,far,new,1,Jeden palec,1
+Jeden palec,Right,palm,20,near,old,1,Jeden palec,1
+Jeden palec,Right,palm,20,near,new,1,Jeden palec,1
+Jeden palec,Right,palm,20,far,old,1,Jeden palec,1
+Jeden palec,Right,palm,20,far,new,1,Jeden palec,1
+Jeden palec,Right,back,-20,near,old,1,Jeden palec,1
+Jeden palec,Right,back,-20,near,new,1,Jeden palec,1
+Jeden palec,Right,back,-20,far,old,1,Jeden palec,1
+Jeden palec,Right,back,-20,far,new,1,Jeden palec,1
+Jeden palec,Right,back,-10,near,old,1,Jeden palec,1
+Jeden palec,Right,back,-10,near,new,1,Jeden palec,1
+Jeden palec,Right,back,-10,far,old,1,Jeden palec,1
+Jeden palec,Right,back,-10,far,new,1,Jeden palec,1
+Jeden palec,Right,back,0,near,old,1,Jeden palec,1
+Jeden palec,Right,back,0,near,new,1,Jeden palec,1
+Jeden palec,Right,back,0,far,old,1,Jeden palec,1
+Jeden palec,Right,back,0,far,new,1,Jeden palec,1
+Jeden palec,Right,back,10,near,old,1,Jeden palec,1
+Jeden palec,Right,back,10,near,new,1,Jeden palec,1
+Jeden palec,Right,back,10,far,old,1,Jeden palec,1
+Jeden palec,Right,back,10,far,new,1,Jeden palec,1
+Jeden palec,Right,back,20,near,old,1,Jeden palec,1
+Jeden palec,Right,back,20,near,new,1,Jeden palec,1
+Jeden palec,Right,back,20,far,old,1,Jeden palec,1
+Jeden palec,Right,back,20,far,new,1,Jeden palec,1
+Jeden palec,Left,palm,-20,near,old,1,Jeden palec,1
+Jeden palec,Left,palm,-20,near,new,1,Jeden palec,1
+Jeden palec,Left,palm,-20,far,old,1,Jeden palec,1
+Jeden palec,Left,palm,-20,far,new,1,Jeden palec,1
+Jeden palec,Left,palm,-10,near,old,1,Jeden palec,1
+Jeden palec,Left,palm,-10,near,new,1,Jeden palec,1
+Jeden palec,Left,palm,-10,far,old,1,Jeden palec,1
+Jeden palec,Left,palm,-10,far,new,1,Jeden palec,1
+Jeden palec,Left,palm,0,near,old,1,Jeden palec,1
+Jeden palec,Left,palm,0,near,new,1,Jeden palec,1
+Jeden palec,Left,palm,0,far,old,1,Jeden palec,1
+Jeden palec,Left,palm,0,far,new,1,Jeden palec,1
+Jeden palec,Left,palm,10,near,old,1,Jeden palec,1
+Jeden palec,Left,palm,10,near,new,1,Jeden palec,1
+Jeden palec,Left,palm,10,far,old,1,Jeden palec,1
+Jeden palec,Left,palm,10,far,new,1,Jeden palec,1
+Jeden palec,Left,palm,20,near,old,1,Jeden palec,1
+Jeden palec,Left,palm,20,near,new,1,Jeden palec,1
+Jeden palec,Left,palm,20,far,old,1,Jeden palec,1
+Jeden palec,Left,palm,20,far,new,1,Jeden palec,1
+Jeden palec,Left,back,-20,near,old,1,Jeden palec,1
+Jeden palec,Left,back,-20,near,new,1,Jeden palec,1
+Jeden palec,Left,back,-20,far,old,1,Jeden palec,1
+Jeden palec,Left,back,-20,far,new,1,Jeden palec,1
+Jeden palec,Left,back,-10,near,old,1,Jeden palec,1
+Jeden palec,Left,back,-10,near,new,1,Jeden palec,1
+Jeden palec,Left,back,-10,far,old,1,Jeden palec,1
+Jeden palec,Left,back,-10,far,new,1,Jeden palec,1
+Jeden palec,Left,back,0,near,old,1,Jeden palec,1
+Jeden palec,Left,back,0,near,new,1,Jeden palec,1
+Jeden palec,Left,back,0,far,old,1,Jeden palec,1
+Jeden palec,Left,back,0,far,new,1,Jeden palec,1
+Jeden palec,Left,back,10,near,old,1,Jeden palec,1
+Jeden palec,Left,back,10,near,new,1,Jeden palec,1
+Jeden palec,Left,back,10,far,old,1,Jeden palec,1
+Jeden palec,Left,back,10,far,new,1,Jeden palec,1
+Jeden palec,Left,back,20,near,old,1,Jeden palec,1
+Jeden palec,Left,back,20,near,new,1,Jeden palec,1
+Jeden palec,Left,back,20,far,old,1,Jeden palec,1
+Jeden palec,Left,back,20,far,new,1,Jeden palec,1
+Victory,Right,palm,-20,near,old,1,Victory,1
+Victory,Right,palm,-20,near,new,1,Victory,1
+Victory,Right,palm,-20,far,old,1,Victory,1
+Victory,Right,palm,-20,far,new,1,Victory,1
+Victory,Right,palm,-10,near,old,1,Victory,1
+Victory,Right,palm,-10,near,new,1,Victory,1
+Victory,Right,palm,-10,far,old,1,Victory,1
+Victory,Right,palm,-10,far,new,1,Victory,1
+Victory,Right,palm,0,near,old,1,Victory,1
+Victory,Right,palm,0,near,new,1,Victory,1
+Victory,Right,palm,0,far,old,1,Victory,1
+Victory,Right,palm,0,far,new,1,Victory,1
+Victory,Right,palm,10,near,old,1,Victory,1
+Victory,Right,palm,10,near,new,1,Victory,1
+Victory,Right,palm,10,far,old,1,Victory,1
+Victory,Right,palm,10,far,new,1,Victory,1
+Victory,Right,palm,20,near,old,1,Victory,1
+Victory,Right,palm,20,near,new,1,Victory,1
+Victory,Right,palm,20,far,old,1,Victory,1
+Victory,Right,palm,20,far,new,1,Victory,1
+Victory,Right,back,-20,near,old,1,Victory,1
+Victory,Right,back,-20,near,new,1,Victory,1
+Victory,Right,back,-20,far,old,1,Victory,1
+Victory,Right,back,-20,far,new,1,Victory,1
+Victory,Right,back,-10,near,old,1,Victory,1
+Victory,Right,back,-10,near,new,1,Victory,1
+Victory,Right,back,-10,far,old,1,Victory,1
+Victory,Right,back,-10,far,new,1,Victory,1
+Victory,Right,back,0,near,old,1,Victory,1
+Victory,Right,back,0,near,new,1,Victory,1
+Victory,Right,back,0,far,old,1,Victory,1
+Victory,Right,back,0,far,new,1,Victory,1
+Victory,Right,back,10,near,old,1,Victory,1
+Victory,Right,back,10,near,new,1,Victory,1
+Victory,Right,back,10,far,old,1,Victory,1
+Victory,Right,back,10,far,new,1,Victory,1
+Victory,Right,back,20,near,old,1,Victory,1
+Victory,Right,back,20,near,new,1,Victory,1
+Victory,Right,back,20,far,old,1,Victory,1
+Victory,Right,back,20,far,new,1,Victory,1
+Victory,Left,palm,-20,near,old,1,Victory,1
+Victory,Left,palm,-20,near,new,1,Victory,1
+Victory,Left,palm,-20,far,old,1,Victory,1
+Victory,Left,palm,-20,far,new,1,Victory,1
+Victory,Left,palm,-10,near,old,1,Victory,1
+Victory,Left,palm,-10,near,new,1,Victory,1
+Victory,Left,palm,-10,far,old,1,Victory,1
+Victory,Left,palm,-10,far,new,1,Victory,1
+Victory,Left,palm,0,near,old,1,Victory,1
+Victory,Left,palm,0,near,new,1,Victory,1
+Victory,Left,palm,0,far,old,1,Victory,1
+Victory,Left,palm,0,far,new,1,Victory,1
+Victory,Left,palm,10,near,old,1,Victory,1
+Victory,Left,palm,10,near,new,1,Victory,1
+Victory,Left,palm,10,far,old,1,Victory,1
+Victory,Left,palm,10,far,new,1,Victory,1
+Victory,Left,palm,20,near,old,1,Victory,1
+Victory,Left,palm,20,near,new,1,Victory,1
+Victory,Left,palm,20,far,old,1,Victory,1
+Victory,Left,palm,20,far,new,1,Victory,1
+Victory,Left,back,-20,near,old,1,Victory,1
+Victory,Left,back,-20,near,new,1,Victory,1
+Victory,Left,back,-20,far,old,1,Victory,1
+Victory,Left,back,-20,far,new,1,Victory,1
+Victory,Left,back,-10,near,old,1,Victory,1
+Victory,Left,back,-10,near,new,1,Victory,1
+Victory,Left,back,-10,far,old,1,Victory,1
+Victory,Left,back,-10,far,new,1,Victory,1
+Victory,Left,back,0,near,old,1,Victory,1
+Victory,Left,back,0,near,new,1,Victory,1
+Victory,Left,back,0,far,old,1,Victory,1
+Victory,Left,back,0,far,new,1,Victory,1
+Victory,Left,back,10,near,old,1,Victory,1
+Victory,Left,back,10,near,new,1,Victory,1
+Victory,Left,back,10,far,old,1,Victory,1
+Victory,Left,back,10,far,new,1,Victory,1
+Victory,Left,back,20,near,old,1,Victory,1
+Victory,Left,back,20,near,new,1,Victory,1
+Victory,Left,back,20,far,old,1,Victory,1
+Victory,Left,back,20,far,new,1,Victory,1
+Trzy palce,Right,palm,-20,near,old,1,Trzy palce,1
+Trzy palce,Right,palm,-20,near,new,1,Trzy palce,1
+Trzy palce,Right,palm,-20,far,old,1,Trzy palce,1
+Trzy palce,Right,palm,-20,far,new,1,Trzy palce,1
+Trzy palce,Right,palm,-10,near,old,1,Trzy palce,1
+Trzy palce,Right,palm,-10,near,new,1,Trzy palce,1
+Trzy palce,Right,palm,-10,far,old,1,Trzy palce,1
+Trzy palce,Right,palm,-10,far,new,1,Trzy palce,1
+Trzy palce,Right,palm,0,near,old,1,Trzy palce,1
+Trzy palce,Right,palm,0,near,new,1,Trzy palce,1
+Trzy palce,Right,palm,0,far,old,1,Trzy palce,1
+Trzy palce,Right,palm,0,far,new,1,Trzy palce,1
+Trzy palce,Right,palm,10,near,old,1,Trzy palce,1
+Trzy palce,Right,palm,10,near,new,1,Trzy palce,1
+Trzy palce,Right,palm,10,far,old,1,Trzy palce,1
+Trzy palce,Right,palm,10,far,new,1,Trzy palce,1
+Trzy palce,Right,palm,20,near,old,1,Trzy palce,1
+Trzy palce,Right,palm,20,near,new,1,Trzy palce,1
+Trzy palce,Right,palm,20,far,old,1,Trzy palce,1
+Trzy palce,Right,palm,20,far,new,1,Trzy palce,1
+Trzy palce,Right,back,-20,near,old,1,Trzy palce,1
+Trzy palce,Right,back,-20,near,new,1,Trzy palce,1
+Trzy palce,Right,back,-20,far,old,1,Trzy palce,1
+Trzy palce,Right,back,-20,far,new,1,Trzy palce,1
+Trzy palce,Right,back,-10,near,old,1,Trzy palce,1
+Trzy palce,Right,back,-10,near,new,1,Trzy palce,1
+Trzy palce,Right,back,-10,far,old,1,Trzy palce,1
+Trzy palce,Right,back,-10,far,new,1,Trzy palce,1
+Trzy palce,Right,back,0,near,old,1,Trzy palce,1
+Trzy palce,Right,back,0,near,new,1,Trzy palce,1
+Trzy palce,Right,back,0,far,old,1,Trzy palce,1
+Trzy palce,Right,back,0,far,new,1,Trzy palce,1
+Trzy palce,Right,back,10,near,old,1,Trzy palce,1
+Trzy palce,Right,back,10,near,new,1,Trzy palce,1
+Trzy palce,Right,back,10,far,old,1,Trzy palce,1
+Trzy palce,Right,back,10,far,new,1,Trzy palce,1
+Trzy palce,Right,back,20,near,old,1,Trzy palce,1
+Trzy palce,Right,back,20,near,new,1,Trzy palce,1
+Trzy palce,Right,back,20,far,old,1,Trzy palce,1
+Trzy palce,Right,back,20,far,new,1,Trzy palce,1
+Trzy palce,Left,palm,-20,near,old,1,Trzy palce,1
+Trzy palce,Left,palm,-20,near,new,1,Trzy palce,1
+Trzy palce,Left,palm,-20,far,old,1,Trzy palce,1
+Trzy palce,Left,palm,-20,far,new,1,Trzy palce,1
+Trzy palce,Left,palm,-10,near,old,1,Trzy palce,1
+Trzy palce,Left,palm,-10,near,new,1,Trzy palce,1
+Trzy palce,Left,palm,-10,far,old,1,Trzy palce,1
+Trzy palce,Left,palm,-10,far,new,1,Trzy palce,1
+Trzy palce,Left,palm,0,near,old,1,Trzy palce,1
+Trzy palce,Left,palm,0,near,new,1,Trzy palce,1
+Trzy palce,Left,palm,0,far,old,1,Trzy palce,1
+Trzy palce,Left,palm,0,far,new,1,Trzy palce,1
+Trzy palce,Left,palm,10,near,old,1,Trzy palce,1
+Trzy palce,Left,palm,10,near,new,1,Trzy palce,1
+Trzy palce,Left,palm,10,far,old,1,Trzy palce,1
+Trzy palce,Left,palm,10,far,new,1,Trzy palce,1
+Trzy palce,Left,palm,20,near,old,1,Trzy palce,1
+Trzy palce,Left,palm,20,near,new,1,Trzy palce,1
+Trzy palce,Left,palm,20,far,old,1,Trzy palce,1
+Trzy palce,Left,palm,20,far,new,1,Trzy palce,1
+Trzy palce,Left,back,-20,near,old,1,Trzy palce,1
+Trzy palce,Left,back,-20,near,new,1,Trzy palce,1
+Trzy palce,Left,back,-20,far,old,1,Trzy palce,1
+Trzy palce,Left,back,-20,far,new,1,Trzy palce,1
+Trzy palce,Left,back,-10,near,old,1,Trzy palce,1
+Trzy palce,Left,back,-10,near,new,1,Trzy palce,1
+Trzy palce,Left,back,-10,far,old,1,Trzy palce,1
+Trzy palce,Left,back,-10,far,new,1,Trzy palce,1
+Trzy palce,Left,back,0,near,old,1,Trzy palce,1
+Trzy palce,Left,back,0,near,new,1,Trzy palce,1
+Trzy palce,Left,back,0,far,old,1,Trzy palce,1
+Trzy palce,Left,back,0,far,new,1,Trzy palce,1
+Trzy palce,Left,back,10,near,old,1,Trzy palce,1
+Trzy palce,Left,back,10,near,new,1,Trzy palce,1
+Trzy palce,Left,back,10,far,old,1,Trzy palce,1
+Trzy palce,Left,back,10,far,new,1,Trzy palce,1
+Trzy palce,Left,back,20,near,old,1,Trzy palce,1
+Trzy palce,Left,back,20,near,new,1,Trzy palce,1
+Trzy palce,Left,back,20,far,old,1,Trzy palce,1
+Trzy palce,Left,back,20,far,new,1,Trzy palce,1
+Kciuk w gore,Right,palm,-20,near,old,0,Piesc,0
+Kciuk w gore,Right,palm,-20,near,new,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,-20,far,old,0,Piesc,0
+Kciuk w gore,Right,palm,-20,far,new,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,-10,near,old,0,Piesc,0
+Kciuk w gore,Right,palm,-10,near,new,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,-10,far,old,0,Piesc,0
+Kciuk w gore,Right,palm,-10,far,new,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,0,near,old,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,0,near,new,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,0,far,old,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,0,far,new,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,10,near,old,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,10,near,new,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,10,far,old,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,10,far,new,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,20,near,old,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,20,near,new,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,20,far,old,1,Kciuk w gore,1
+Kciuk w gore,Right,palm,20,far,new,1,Kciuk w gore,1
+Kciuk w gore,Right,back,-20,near,old,0,Piesc,0
+Kciuk w gore,Right,back,-20,near,new,1,Kciuk w gore,1
+Kciuk w gore,Right,back,-20,far,old,0,Piesc,0
+Kciuk w gore,Right,back,-20,far,new,1,Kciuk w gore,1
+Kciuk w gore,Right,back,-10,near,old,0,Piesc,0
+Kciuk w gore,Right,back,-10,near,new,1,Kciuk w gore,1
+Kciuk w gore,Right,back,-10,far,old,0,Piesc,0
+Kciuk w gore,Right,back,-10,far,new,1,Kciuk w gore,1
+Kciuk w gore,Right,back,0,near,old,0,Piesc,0
+Kciuk w gore,Right,back,0,near,new,1,Kciuk w gore,1
+Kciuk w gore,Right,back,0,far,old,0,Piesc,0
+Kciuk w gore,Right,back,0,far,new,1,Kciuk w gore,1
+Kciuk w gore,Right,back,10,near,old,0,Piesc,0
+Kciuk w gore,Right,back,10,near,new,1,Kciuk w gore,1
+Kciuk w gore,Right,back,10,far,old,0,Piesc,0
+Kciuk w gore,Right,back,10,far,new,1,Kciuk w gore,1
+Kciuk w gore,Right,back,20,near,old,0,Piesc,0
+Kciuk w gore,Right,back,20,near,new,1,Kciuk w gore,1
+Kciuk w gore,Right,back,20,far,old,0,Piesc,0
+Kciuk w gore,Right,back,20,far,new,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,-20,near,old,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,-20,near,new,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,-20,far,old,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,-20,far,new,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,-10,near,old,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,-10,near,new,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,-10,far,old,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,-10,far,new,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,0,near,old,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,0,near,new,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,0,far,old,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,0,far,new,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,10,near,old,0,Piesc,0
+Kciuk w gore,Left,palm,10,near,new,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,10,far,old,0,Piesc,0
+Kciuk w gore,Left,palm,10,far,new,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,20,near,old,0,Piesc,0
+Kciuk w gore,Left,palm,20,near,new,1,Kciuk w gore,1
+Kciuk w gore,Left,palm,20,far,old,0,Piesc,0
+Kciuk w gore,Left,palm,20,far,new,1,Kciuk w gore,1
+Kciuk w gore,Left,back,-20,near,old,0,Piesc,0
+Kciuk w gore,Left,back,-20,near,new,1,Kciuk w gore,1
+Kciuk w gore,Left,back,-20,far,old,0,Piesc,0
+Kciuk w gore,Left,back,-20,far,new,1,Kciuk w gore,1
+Kciuk w gore,Left,back,-10,near,old,0,Piesc,0
+Kciuk w gore,Left,back,-10,near,new,1,Kciuk w gore,1
+Kciuk w gore,Left,back,-10,far,old,0,Piesc,0
+Kciuk w gore,Left,back,-10,far,new,1,Kciuk w gore,1
+Kciuk w gore,Left,back,0,near,old,0,Piesc,0
+Kciuk w gore,Left,back,0,near,new,1,Kciuk w gore,1
+Kciuk w gore,Left,back,0,far,old,0,Piesc,0
+Kciuk w gore,Left,back,0,far,new,1,Kciuk w gore,1
+Kciuk w gore,Left,back,10,near,old,0,Piesc,0
+Kciuk w gore,Left,back,10,near,new,1,Kciuk w gore,1
+Kciuk w gore,Left,back,10,far,old,0,Piesc,0
+Kciuk w gore,Left,back,10,far,new,1,Kciuk w gore,1
+Kciuk w gore,Left,back,20,near,old,0,Piesc,0
+Kciuk w gore,Left,back,20,near,new,1,Kciuk w gore,1
+Kciuk w gore,Left,back,20,far,old,0,Piesc,0
+Kciuk w gore,Left,back,20,far,new,1,Kciuk w gore,1
+Kciuk w dol,Right,palm,-20,near,old,0,Kciuk w dol,1
+Kciuk w dol,Right,palm,-20,near,new,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,-20,far,old,0,Kciuk w dol,1
+Kciuk w dol,Right,palm,-20,far,new,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,-10,near,old,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,-10,near,new,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,-10,far,old,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,-10,far,new,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,0,near,old,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,0,near,new,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,0,far,old,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,0,far,new,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,10,near,old,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,10,near,new,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,10,far,old,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,10,far,new,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,20,near,old,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,20,near,new,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,20,far,old,1,Kciuk w dol,1
+Kciuk w dol,Right,palm,20,far,new,1,Kciuk w dol,1
+Kciuk w dol,Right,back,-20,near,old,1,Kciuk w dol,1
+Kciuk w dol,Right,back,-20,near,new,1,Kciuk w dol,1
+Kciuk w dol,Right,back,-20,far,old,1,Kciuk w dol,1
+Kciuk w dol,Right,back,-20,far,new,1,Kciuk w dol,1
+Kciuk w dol,Right,back,-10,near,old,1,Kciuk w dol,1
+Kciuk w dol,Right,back,-10,near,new,1,Kciuk w dol,1
+Kciuk w dol,Right,back,-10,far,old,1,Kciuk w dol,1
+Kciuk w dol,Right,back,-10,far,new,1,Kciuk w dol,1
+Kciuk w dol,Right,back,0,near,old,1,Kciuk w dol,1
+Kciuk w dol,Right,back,0,near,new,1,Kciuk w dol,1
+Kciuk w dol,Right,back,0,far,old,1,Kciuk w dol,1
+Kciuk w dol,Right,back,0,far,new,1,Kciuk w dol,1
+Kciuk w dol,Right,back,10,near,old,1,Kciuk w dol,1
+Kciuk w dol,Right,back,10,near,new,1,Kciuk w dol,1
+Kciuk w dol,Right,back,10,far,old,1,Kciuk w dol,1
+Kciuk w dol,Right,back,10,far,new,1,Kciuk w dol,1
+Kciuk w dol,Right,back,20,near,old,1,Kciuk w dol,1
+Kciuk w dol,Right,back,20,near,new,1,Kciuk w dol,1
+Kciuk w dol,Right,back,20,far,old,1,Kciuk w dol,1
+Kciuk w dol,Right,back,20,far,new,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,-20,near,old,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,-20,near,new,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,-20,far,old,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,-20,far,new,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,-10,near,old,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,-10,near,new,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,-10,far,old,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,-10,far,new,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,0,near,old,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,0,near,new,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,0,far,old,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,0,far,new,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,10,near,old,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,10,near,new,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,10,far,old,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,10,far,new,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,20,near,old,0,Kciuk w dol,1
+Kciuk w dol,Left,palm,20,near,new,1,Kciuk w dol,1
+Kciuk w dol,Left,palm,20,far,old,0,Kciuk w dol,1
+Kciuk w dol,Left,palm,20,far,new,1,Kciuk w dol,1
+Kciuk w dol,Left,back,-20,near,old,1,Kciuk w dol,1
+Kciuk w dol,Left,back,-20,near,new,1,Kciuk w dol,1
+Kciuk w dol,Left,back,-20,far,old,1,Kciuk w dol,1
+Kciuk w dol,Left,back,-20,far,new,1,Kciuk w dol,1
+Kciuk w dol,Left,back,-10,near,old,1,Kciuk w dol,1
+Kciuk w dol,Left,back,-10,near,new,1,Kciuk w dol,1
+Kciuk w dol,Left,back,-10,far,old,1,Kciuk w dol,1
+Kciuk w dol,Left,back,-10,far,new,1,Kciuk w dol,1
+Kciuk w dol,Left,back,0,near,old,1,Kciuk w dol,1
+Kciuk w dol,Left,back,0,near,new,1,Kciuk w dol,1
+Kciuk w dol,Left,back,0,far,old,1,Kciuk w dol,1
+Kciuk w dol,Left,back,0,far,new,1,Kciuk w dol,1
+Kciuk w dol,Left,back,10,near,old,1,Kciuk w dol,1
+Kciuk w dol,Left,back,10,near,new,1,Kciuk w dol,1
+Kciuk w dol,Left,back,10,far,old,1,Kciuk w dol,1
+Kciuk w dol,Left,back,10,far,new,1,Kciuk w dol,1
+Kciuk w dol,Left,back,20,near,old,1,Kciuk w dol,1
+Kciuk w dol,Left,back,20,near,new,1,Kciuk w dol,1
+Kciuk w dol,Left,back,20,far,old,1,Kciuk w dol,1
+Kciuk w dol,Left,back,20,far,new,1,Kciuk w dol,1
+OK Sign,Right,palm,-20,near,old,1,OK Sign,1
+OK Sign,Right,palm,-20,near,new,1,OK Sign,1
+OK Sign,Right,palm,-20,far,old,1,OK Sign,1
+OK Sign,Right,palm,-20,far,new,1,OK Sign,1
+OK Sign,Right,palm,-10,near,old,1,OK Sign,1
+OK Sign,Right,palm,-10,near,new,1,OK Sign,1
+OK Sign,Right,palm,-10,far,old,1,OK Sign,1
+OK Sign,Right,palm,-10,far,new,1,OK Sign,1
+OK Sign,Right,palm,0,near,old,1,OK Sign,1
+OK Sign,Right,palm,0,near,new,1,OK Sign,1
+OK Sign,Right,palm,0,far,old,1,OK Sign,1
+OK Sign,Right,palm,0,far,new,1,OK Sign,1
+OK Sign,Right,palm,10,near,old,1,OK Sign,1
+OK Sign,Right,palm,10,near,new,1,OK Sign,1
+OK Sign,Right,palm,10,far,old,1,OK Sign,1
+OK Sign,Right,palm,10,far,new,1,OK Sign,1
+OK Sign,Right,palm,20,near,old,0,OK Sign,1
+OK Sign,Right,palm,20,near,new,1,OK Sign,1
+OK Sign,Right,palm,20,far,old,0,OK Sign,1
+OK Sign,Right,palm,20,far,new,1,OK Sign,1
+OK Sign,Right,back,-20,near,old,1,OK Sign,1
+OK Sign,Right,back,-20,near,new,1,OK Sign,1
+OK Sign,Right,back,-20,far,old,1,OK Sign,1
+OK Sign,Right,back,-20,far,new,1,OK Sign,1
+OK Sign,Right,back,-10,near,old,1,OK Sign,1
+OK Sign,Right,back,-10,near,new,1,OK Sign,1
+OK Sign,Right,back,-10,far,old,1,OK Sign,1
+OK Sign,Right,back,-10,far,new,1,OK Sign,1
+OK Sign,Right,back,0,near,old,1,OK Sign,1
+OK Sign,Right,back,0,near,new,1,OK Sign,1
+OK Sign,Right,back,0,far,old,1,OK Sign,1
+OK Sign,Right,back,0,far,new,1,OK Sign,1
+OK Sign,Right,back,10,near,old,1,OK Sign,1
+OK Sign,Right,back,10,near,new,1,OK Sign,1
+OK Sign,Right,back,10,far,old,1,OK Sign,1
+OK Sign,Right,back,10,far,new,1,OK Sign,1
+OK Sign,Right,back,20,near,old,1,OK Sign,1
+OK Sign,Right,back,20,near,new,1,OK Sign,1
+OK Sign,Right,back,20,far,old,1,OK Sign,1
+OK Sign,Right,back,20,far,new,1,OK Sign,1
+OK Sign,Left,palm,-20,near,old,0,OK Sign,1
+OK Sign,Left,palm,-20,near,new,1,OK Sign,1
+OK Sign,Left,palm,-20,far,old,0,OK Sign,1
+OK Sign,Left,palm,-20,far,new,1,OK Sign,1
+OK Sign,Left,palm,-10,near,old,1,OK Sign,1
+OK Sign,Left,palm,-10,near,new,1,OK Sign,1
+OK Sign,Left,palm,-10,far,old,1,OK Sign,1
+OK Sign,Left,palm,-10,far,new,1,OK Sign,1
+OK Sign,Left,palm,0,near,old,1,OK Sign,1
+OK Sign,Left,palm,0,near,new,1,OK Sign,1
+OK Sign,Left,palm,0,far,old,1,OK Sign,1
+OK Sign,Left,palm,0,far,new,1,OK Sign,1
+OK Sign,Left,palm,10,near,old,1,OK Sign,1
+OK Sign,Left,palm,10,near,new,1,OK Sign,1
+OK Sign,Left,palm,10,far,old,1,OK Sign,1
+OK Sign,Left,palm,10,far,new,1,OK Sign,1
+OK Sign,Left,palm,20,near,old,1,OK Sign,1
+OK Sign,Left,palm,20,near,new,1,OK Sign,1
+OK Sign,Left,palm,20,far,old,1,OK Sign,1
+OK Sign,Left,palm,20,far,new,1,OK Sign,1
+OK Sign,Left,back,-20,near,old,1,OK Sign,1
+OK Sign,Left,back,-20,near,new,1,OK Sign,1
+OK Sign,Left,back,-20,far,old,1,OK Sign,1
+OK Sign,Left,back,-20,far,new,1,OK Sign,1
+OK Sign,Left,back,-10,near,old,1,OK Sign,1
+OK Sign,Left,back,-10,near,new,1,OK Sign,1
+OK Sign,Left,back,-10,far,old,1,OK Sign,1
+OK Sign,Left,back,-10,far,new,1,OK Sign,1
+OK Sign,Left,back,0,near,old,1,OK Sign,1
+OK Sign,Left,back,0,near,new,1,OK Sign,1
+OK Sign,Left,back,0,far,old,1,OK Sign,1
+OK Sign,Left,back,0,far,new,1,OK Sign,1
+OK Sign,Left,back,10,near,old,1,OK Sign,1
+OK Sign,Left,back,10,near,new,1,OK Sign,1
+OK Sign,Left,back,10,far,old,1,OK Sign,1
+OK Sign,Left,back,10,far,new,1,OK Sign,1
+OK Sign,Left,back,20,near,old,1,OK Sign,1
+OK Sign,Left,back,20,near,new,1,OK Sign,1
+OK Sign,Left,back,20,far,old,1,OK Sign,1
+OK Sign,Left,back,20,far,new,1,OK Sign,1

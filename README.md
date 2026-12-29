@@ -1,163 +1,122 @@
-# Etap 5 – akcje systemowe i integracja (KM4, 23.12.2026)
+# Hand Gesture Control: Can a Webcam Replace the Mouse?
 
-System rozpoznawania gestów dłoni w czasie rzeczywistym do interakcji z komputerem
-Zespół: Filip Adamczyk, Michał Jurczak, Szymon Barański
+Can an ordinary webcam, with no extra hardware, control a computer reliably enough to use every day?
+We built a real-time system that tracks the hand with MediaPipe, recognises the gesture and turns it
+into a system action: cursor, click and drag, scrolling, volume, media and presentation slides.
 
-Wersja dla: Python 3.14, MediaPipe 1.2.0 · gałąź `akcje-systemowe`
+![The 8 static gestures, drawn from the 21 hand landmarks](docs/gestures.png)
 
-## Zawartość
+## Key results
 
-| Plik | Status | Opis |
+**320 synthetic hand poses: 8 gestures × left and right hand × palm and back × 5 angles (−20° to 20°) × near and far**
+
+| Thumb rule | Thumb state correct | Gesture correct |
 |---|---|---|
-| `main.py` | **nowy** | Pełna aplikacja: detekcja → gesty → decyzja → akcja w systemie; tryb pełny i tryb prezentacji |
-| `tryb_prezentacji.py` | **nowy** | Tryb prezentacji: wskazanie palcem i przesunięcie dłoni (progi względem wielkości dłoni) |
-| `action_controller.py` | **nowy** | Decyduje, *kiedy* gest wywołuje akcję (przytrzymanie, powtarzanie, tryb myszy) |
-| `system_actions.py` | **zmieniony** | Akcje po nazwie, kliknięcie/przeciąganie, slajdy, bez opóźnień, obsługa FAILSAFE |
-| `demo_gestow.py` | zmieniony | Legenda zgodna z nowym układem gestów (otwarta dłoń neutralna) |
-| `dynamic_gestures.py`, `gesture_recognizer.py`, `hand_detector.py`, `test_skutecznosci.py` | bez zmian | |
+| Old: x-coordinate + hand label | 256 / 320 (80%) | 292 / 320 (91%) |
+| New: projection on the palm axis | **320 / 320** | **320 / 320** |
 
-## Uruchomienie
+- **The old thumb rule failed when the back of the hand faced the camera** (120 / 160 correct).
+  The new rule measures the thumb along the palm (index base minus pinky base), so the side of the hand
+  and the hand label no longer matter.
+- **A pinch no longer drags the cursor off target.** During a fast pinch the fingertip moves 43.5% of
+  the screen height. Our cursor moves 5.7%:
 
-```
-python main.py
-```
-
-**Akcje wykonują się naprawdę** – przewijanie, głośność, kliknięcia, zrzuty ekranu.
-
-- `A` – włącz/wyłącz akcje (okno podglądu musi być aktywne)
-- `Q` – wyjście
-- fizyczna mysz w rogu ekranu – akcje wyłączone (zabezpieczenie PyAutoGUI)
-
-Na początku `main.py`: `KAMERA`, `ZAMIEN_REKI`, `PEWNOSC`, `AKCJE_NA_STARCIE`.
-
-## Układ gestów
-
-| Gest | Akcja | Wykonanie |
-|---|---|---|
-| 1 palec | kursor myszy | ciągle |
-| Szczypnięcie (w trybie myszy) | kliknięcie; przytrzymanie = przeciąganie | wciśnięcie przy szczypnięciu, puszczenie przy rozwarciu |
-| Victory / 3 palce | przewijanie w górę / w dół | po 0,2 s, potem co 0,15 s |
-| Kciuk w górę / w dół | głośność + / − | po 0,2 s, potem co 0,15 s |
-| Pięść | pauza / wznowienie | przytrzymanie 0,5 s (kółko) |
-| OK | zrzut ekranu | przytrzymanie 0,5 s (kółko) |
-| Przesunięcie w prawo / lewo | strzałka → / ← (slajdy, zdjęcia, PDF) | od razu, ruch musi skończyć się w strefie po swojej stronie |
-| Otwarta dłoń | **brak – gest neutralny** | |
-
-**Zmiany względem wcześniejszych założeń i uzasadnienie:**
-- *Otwarta dłoń nie wywołuje już „następnego utworu”.* To naturalna pozycja spoczynkowa,
-  pozycja przesunięcia i stan przejściowy między gestami – powodowała przypadkowe akcje.
-  Przełączanie przejęło przesunięcie dłoni.
-- *Gesty jednorazowe wymagają przytrzymania 0,5 s.* Pojedyncze przejściowe rozpoznanie
-  (np. pięść przy zamykaniu dłoni) nie wywołuje akcji; szybki ruch dłoni przerywa odliczanie.
-- *Gesty ciągłe startują po 0,2 s* – gest „przelatujący” podczas zmiany ułożenia dłoni nie przewija.
-- *W trybie myszy gesty statyczne są ignorowane* – szczypnięcie klasyfikator widzi jako pięść.
-
-## Przesunięcie – strefy kadru
-
-Kadr jest podzielony na trzy strefy (przerywane linie przy otwartej dłoni):
-lewa (x < 40%), środkowa i prawa (x > 60%).
-
-- przesunięcie w prawo musi **skończyć się w prawej strefie**, w lewo – w lewej,
-- powrót ręki do środka po przesunięciu kończy się w pasie środkowym, więc **nie cofa slajdu**,
-- kilka slajdów do przodu: ruch w prawo → powrót do środka → ruch w prawo,
-- cofnięcie slajdu: ruch od prawej strony aż do lewej strefy (albo ze środka w lewo).
-
-Szerokość pasa środkowego: `SwipeDetector.STREFA_SRODKA = 0.10` w `dynamic_gestures.py`.
-Powrót „z przestrzeleniem” za lewą linię jest traktowany jako cofnięcie – wtedy można zwiększyć tę wartość.
-
-## Kursor – czubek palca
-
-Kursor wskazuje **czubek palca wskazującego**. Pozycja = podstawa palca + przesunięcie do czubka:
-ruch całej dłoni przesuwa kursor natychmiast, a samo zginanie palca jest wygładzane
-(`MouseMode.SLEDZENIE_PALCA = 0.12`). Gdy kciuk zbliża się do palca, przesunięcie jest
-zamrażane (żółta kropka „kursor zatrzymany”) – kliknięcie trafia tam, gdzie celowano.
-
-Test (palec zgina się przy szczypnięciu o 0,28 wysokości ekranu):
-
-| Ustawienie | Ruch kursora przy szybkim szczypnięciu | Opóźnienie przy samym zginaniu palca |
-|---|---|---|
-| kursor wprost na czubku | 0,278 | brak |
-| poprzednio (podstawa palca) | 0 – ale kursor nie na czubku | – |
-| **0,12 (domyślnie)** | **0,019 (ok. 20 px)** | ok. 0,7 s |
-| 0,06 | 0,010 | ok. 1,3 s |
-| 0,20 | 0,030 | ok. 0,5 s |
-
-Strefa aktywna została przesunięta w górę (`STREFA = (0.20, 0.10, 0.80, 0.60)`), bo czubek
-palca jest wyżej niż jego podstawa.
-
-## Tryb prezentacji
-
-```
-python main.py --prezentacja
-```
-
-albo klawisz `P` w trakcie działania (okno podglądu musi być aktywne). W tym trybie działa
-**wyłącznie przełączanie slajdów** – mysz, przewijanie, głośność, pauza i zrzut ekranu są wyłączone.
-
-| Gest | Akcja |
+| Cursor follows | Shift during a fast pinch |
 |---|---|
-| Palec wskazujący poziomo w prawo, przytrzymany 0,5 s (kółko) | następny slajd |
-| Palec wskazujący poziomo w lewo, przytrzymany 0,5 s | poprzedni slajd |
-| Przesunięcie otwartej dłoni w prawo | następny slajd |
-| Przesunięcie otwartej dłoni w lewo | poprzedni slajd |
+| Fingertip directly | 43.5% of screen height |
+| Finger base + smoothed offset to the tip | 31.4% |
+| Same, with the offset frozen as the thumb approaches (default) | **5.7%** |
 
-**Wskazanie palcem** – najpewniejszy sposób: prawie nie występuje przypadkiem podczas mówienia.
-Palec ułożony poziomo (do 35° od poziomu), środkowy, serdeczny i mały zgięte.
-Warunki są niezależne od obrotu dłoni.
+- **Presentation mode passes all 10 test scenarios**: swipes near and far from the camera switch exactly
+  one slide, while returning the hand, short or slow moves and brief pointing switch none.
 
-**Przesunięcie** – inaczej niż w trybie pełnym:
-- progi w **szerokościach dłoni**, nie w procentach kadru – działa tak samo z bliska i z kilku metrów
-  (ruch ≥ 2 szerokości dłoni w 0,5 s, koniec ≥ 1,5 szerokości od pozycji spoczynkowej),
-- **pozycja spoczynkowa** = miejsce, w którym dłoń ostatnio się zatrzymała (szara linia) –
-  prowadzący może stać w dowolnym miejscu kadru,
-- po przesunięciu kierunek przeciwny jest zablokowany, dopóki dłoń nie wróci do pozycji
-  spoczynkowej („czekam na powrót ręki”) – powrót ręki nie cofa slajdu,
-- gestykulacja podczas mówienia (krótkie lub wolne ruchy) nie przełącza slajdów.
+![Cursor shift during a pinch vs. tracking delay](docs/cursor_tradeoff.png)
 
-Przy starcie z `--prezentacja` pewność detekcji wynosi 0,5 (`PEWNOSC_PREZENTACJI`), bo dłoń
-z kilku metrów jest na obrazie mała.
+Smoothing the fingertip more keeps the cursor still during a pinch but makes it slower to follow the
+finger. The default (0.12) keeps the shift under 6% with a 0.7 s delay.
 
-**Wskazówki:** kamera (np. telefon na statywie) skierowana na miejsce, w którym stoi prowadzący;
-w kadrze najlepiej od pasa w górę. Slajdy przełączają się w oknie, które jest aktywne –
-przed prezentacją kliknij w okno PowerPointa / PDF.
+The full technical description, in Polish, is in [`docs/DOKUMENTACJA.md`](docs/DOKUMENTACJA.md).
 
-Test na danych syntetycznych (dłoń z bliska i 3× mniejsza, prowadzący przy krawędzi kadru):
-przesunięcia w obie strony rozpoznane; powrót ręki, powrót z przestrzeleniem, krótkie i wolne
-ruchy – bez przełączenia; wskazanie 0,5 s – jedno przełączenie, także przy dłuższym trzymaniu.
+## Method
 
-## Architektura
+- **Detection:** MediaPipe `HandLandmarker` (Tasks API, VIDEO mode) gives 21 landmarks per frame.
+- **Classification:** finger states from landmark geometry. Every threshold is a fraction of the hand
+  scale (wrist to middle-finger base), so the same rules work close to and far from the camera.
+  A 5-frame buffer with a 60% majority removes single-frame errors.
+- **Decision:** continuous gestures start after 0.2 s and repeat every 0.15 s; one-shot gestures need a
+  0.5 s hold; the open hand is neutral; fast hand motion restarts a hold.
+- **Presentation mode:** pointing held for 0.5 s, or a swipe of at least 2 hand-widths in 0.5 s ending
+  1.5 hand-widths from the rest position. After a swipe the opposite direction is locked until the
+  hand returns.
+- **Evaluation:** synthetic poses and motion scenarios built from the landmark format
+  (`src/synthetic.py`), plus manual tests with a webcam.
+
+## Gestures
+
+| Gesture | Action |
+|---|---|
+| 1 finger | mouse cursor (pinch = click, hold = drag) |
+| Victory / 3 fingers | scroll up / down |
+| Thumb up / down | volume + / − |
+| Fist (hold 0.5 s) | play / pause |
+| OK (hold 0.5 s) | screenshot |
+| Swipe right / left | next / previous slide |
+| Open hand | none, rest pose |
+
+## How to run
+
+```bash
+git clone https://github.com/Mrmichal7/Gesture-Recognition-System.git
+cd Gesture-Recognition-System
+python -m venv .venv
+.venv\Scripts\activate          # Windows; macOS / Linux: source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m src.demo_gestow           # recognition preview, no system actions
+python -m src.main                  # gestures control the computer
+python -m src.main --prezentacja    # presentation mode: slides only
+python -m src.benchmark             # every number above -> results/ and docs/
+python -m pytest
+```
+
+Python 3.14 and a webcam. The hand model downloads to `models/` on first run.
+Keys in the preview window: `A` actions on/off, `P` presentation mode, `Q` quit.
+`src.main` performs real actions; moving the physical mouse to a screen corner turns them off.
+
+## Project structure
 
 ```
-kamera → hand_detector → gesture_recognizer ─┐
-                       → dynamic_gestures ───┼→ action_controller → system_actions (PyAutoGUI)
-                         (mysz, przesunięcie)┘
+src/hand_detector.py        camera frame -> MediaPipe -> 21 landmarks
+src/gesture_recognizer.py   finger states and static gestures
+src/dynamic_gestures.py     mouse mode, pinch, swipe
+src/tryb_prezentacji.py     presentation mode: pointing and swipe in hand-widths
+src/action_controller.py    when a gesture becomes an action
+src/system_actions.py       actions through PyAutoGUI
+src/main.py                 the application
+src/demo_gestow.py          recognition demo with diagnostics
+src/test_skutecznosci.py    webcam accuracy test -> results/webcam/
+src/synthetic.py            synthetic hand poses
+src/benchmark.py            all experiments
+src/plots.py                charts
+results/                    numbers behind every result above
+tests/                      gesture, timing, mouse and presentation tests
+docs/                       charts and technical documentation (Polish)
 ```
 
-`action_controller.py` nie wykonuje akcji – zwraca ich nazwy. Dzięki temu logikę czasową
-(przytrzymanie, powtarzanie, wstrzymywanie) można testować bez kamery i bez ekranu.
+## Limitations
 
-## Poprawka wydajności w `system_actions.py`
+- Results above come from **synthetic poses**, which are clean examples of each gesture. They show
+  robustness to hand side, angle and distance, not accuracy on real camera images. A webcam accuracy
+  test is included (`src.test_skutecznosci`).
+- One hand is tracked. Gestures are classified with geometric rules, not a trained model.
+- MediaPipe can swap the left/right label when the back of the hand faces the camera; classification
+  does not use this label.
+- Detection depends on lighting and camera quality.
 
-Oryginał ustawiał `pyautogui.PAUSE = 0.05` (50 ms przerwy po każdej operacji) i przesuwał
-kursor z `duration=0.05` (kolejne 50 ms). W trybie myszy kursor jest przesuwany w każdej
-klatce, więc pętla zwolniłaby do ok. 10 FPS. Teraz `PAUSE = 0`, ruch bez animacji –
-wygładzanie zapewnia `MouseMode`.
+## Authors
 
-## Testy (bez kamery)
+Michał Jurczak, Filip Adamczyk, Szymon Barański
 
-- `action_controller`: opóźnienie gestów ciągłych, przytrzymanie, przerwanie ruchem,
-  ignorowanie gestów w trybie myszy, puszczenie przycisku po utracie dłoni – poprawne.
-- Pełny przebieg `main.py` na symulowanej kamerze (11 etapów: mysz, klik, przewijanie,
-  pauza, slajd, głośność, gest neutralny, krótkie OK): wszystkie akcje zgodne z oczekiwaniami;
-  otwarta dłoń i OK przytrzymane 0,3 s nie wywołały akcji.
-- FAILSAFE przy wciśniętym przycisku: przycisk puszczony, akcje wyłączone, program działa dalej.
+Team engineering project, Cracow University of Technology, 2026/2027.
 
-**Znane zachowanie:** po zmianie gestu ciągłego na inny może wykonać się jeszcze jedno
-powtórzenie poprzedniej akcji – bufor stabilizujący trzyma poprzedni gest przez 2–3 klatki.
-
-## Do sprawdzenia na kamerze
-
-1. Mysz: płynność kursora, czy kliknięcie nie przesuwa kursora, przeciąganie okna.
-2. Przewijanie i głośność: czy nie startują przypadkiem przy zmianie gestu.
-3. Pięść i OK: czy 0,5 s przytrzymania to dobry czas.
-4. Slajdy: otwórz prezentację lub PDF i przełączaj przesunięciem.
+Hand model: [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker).

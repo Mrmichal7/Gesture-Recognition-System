@@ -1,7 +1,19 @@
+# Model: downloaded on first run to models/
+models/*
+!models/README.md
 
-__pycache__/
-hand_landmarker.task
-.venv/
+# Screenshots from the demo
 zrzuty/
-pomiary/
-wyniki/
+
+# Python
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Editors and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

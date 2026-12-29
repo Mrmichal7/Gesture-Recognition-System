@@ -1,0 +1,11 @@
+scenario,expected,got,correct
+swipe right,next_slide,next_slide,1
+"swipe right, far from the camera",next_slide,next_slide,1
+swipe left,previous_slide,previous_slide,1
+"swipe right, then hand returns",next_slide,next_slide,1
+two swipes right with returns,next_slide next_slide,next_slide next_slide,1
+short move (1 hand-width),none,none,1
+slow move (3 hand-widths in 3 s),none,none,1
+pointing right for 0.3 s,none,none,1
+pointing right for 2 s,next_slide,next_slide,1
+pointing left for 1 s,previous_slide,previous_slide,1

@@ -20,13 +20,16 @@ from mediapipe.tasks.python import BaseOptions, vision
 
 MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
              "hand_landmarker/float16/latest/hand_landmarker.task")
-MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hand_landmarker.task")
+# Model jest zapisywany w folderze models/ w katalogu głównym repozytorium
+MODEL_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models")
+MODEL_PATH = os.path.join(MODEL_DIR, "hand_landmarker.task")
 
 
 def pobierz_model():
-    """Pobiera model detekcji dłoni, jeśli nie ma go obok modułu."""
+    """Pobiera model detekcji dłoni do folderu models/, jeśli jeszcze go tam nie ma."""
     if os.path.exists(MODEL_PATH):
         return True
+    os.makedirs(MODEL_DIR, exist_ok=True)
     print("Pobieranie modelu hand_landmarker.task ...")
     try:
         urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)

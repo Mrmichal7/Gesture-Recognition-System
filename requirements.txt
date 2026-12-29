@@ -1,10 +1,6 @@
-# System rozpoznawania gestów dłoni w czasie rzeczywistym
-# Zespół: Filip Adamczyk, Michał Jurczak, Szymon Barański
-#
-# Wersja dla Pythona 3.14 i MediaPipe 1.2.0 (API Tasks - HandLandmarker).
-# MediaPipe 1.2.0 instaluje OpenCV w wariancie "contrib" w wersji 5.0,
-# dlatego przypinamy dokładnie tę wersję.
-
+# Versions used to produce the published results.
 mediapipe==1.2.0
-opencv-contrib-python==5.0.0.93
+opencv-contrib-python==5.0.0.93   # the build MediaPipe 1.2.0 installs
 PyAutoGUI==0.9.54
+matplotlib==3.11.2
+pytest

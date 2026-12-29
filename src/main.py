@@ -11,8 +11,8 @@ Potok przetwarzania:
          -> action_controller.py (kiedy wykonać akcję)
          -> system_actions.py (PyAutoGUI)
 
-Uruchomienie:  python main.py
-               python main.py --prezentacja   (tryb prezentacji od startu)
+Uruchomienie:  python -m src.main
+               python -m src.main --prezentacja   (tryb prezentacji od startu)
 Klawisze (okno podglądu musi być aktywne):
   P - przełącz tryb: pełny / prezentacja (tylko slajdy)
   A - włącz / wyłącz wykonywanie akcji
@@ -28,12 +28,12 @@ from collections import deque
 
 import cv2
 
-from hand_detector import HandDetector
-from gesture_recognizer import GestureRecognizer
-from dynamic_gestures import MouseMode, SwipeDetector
-from action_controller import ActionController
-from system_actions import SystemActions
-from tryb_prezentacji import TrybPrezentacji
+from src.hand_detector import HandDetector
+from src.gesture_recognizer import GestureRecognizer
+from src.dynamic_gestures import MouseMode, SwipeDetector
+from src.action_controller import ActionController
+from src.system_actions import SystemActions
+from src.tryb_prezentacji import TrybPrezentacji
 
 # Numer kamery: 0 - wbudowana; kamera z telefonu ma zwykle numer 1 lub 2
 KAMERA = 0
@@ -47,7 +47,7 @@ PEWNOSC = 0.8
 # Czy akcje mają być włączone od startu (klawisz A przełącza w trakcie)
 AKCJE_NA_STARCIE = True
 
-# Tryb prezentacji od startu (albo: python main.py --prezentacja; klawisz P przełącza)
+# Tryb prezentacji od startu (albo: python -m src.main --prezentacja; klawisz P przełącza)
 TRYB_PREZENTACJI = False
 
 # Pewność detekcji, gdy program startuje w trybie prezentacji - niższa, bo prowadzący

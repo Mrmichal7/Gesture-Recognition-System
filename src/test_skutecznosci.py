@@ -12,7 +12,7 @@ Przebieg testu:
   4. Na koniec wyliczane są: skuteczność każdego gestu, precyzja, F1,
      dokładność ogólna oraz macierz pomyłek.
 
-Wyniki zapisywane są w folderze wyniki/:
+Wyniki zapisywane są w folderze results/webcam/:
   test_<data>_klatki.csv        - wynik każdej klatki
   test_<data>_podsumowanie.csv  - skuteczność, precyzja i F1 dla każdego gestu
   test_<data>_macierz.csv       - macierz pomyłek
@@ -23,8 +23,8 @@ Klawisze:
   N      - pomiń bieżący gest
   Q      - zakończ test i zapisz wyniki
 
-Uruchomienie:  python test_skutecznosci.py
-               python test_skutecznosci.py --klatki 200
+Uruchomienie:  python -m src.test_skutecznosci
+               python -m src.test_skutecznosci --klatki 200
 """
 
 import argparse
@@ -34,8 +34,8 @@ import time
 
 import cv2
 
-from hand_detector import HandDetector
-from gesture_recognizer import GestureRecognizer
+from src.hand_detector import HandDetector
+from src.gesture_recognizer import GestureRecognizer
 
 # Numer kamery: 0 - wbudowana; kamera z telefonu (DroidCam, Iriun, Połącz z telefonem)
 # ma zwykle numer 1 lub 2
@@ -51,7 +51,8 @@ BRAK = "Brak gestu"
 
 ODLICZANIE_S = 3.0
 
-FOLDER = os.path.dirname(os.path.abspath(__file__))
+# Katalog główny repozytorium
+FOLDER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 ZIELONY = (0, 220, 0)
 SZARY = (140, 140, 140)
@@ -302,7 +303,7 @@ def main():
 
     metryki, macierz, dokladnosc = oblicz_metryki(klatki)
     wypisz_podsumowanie(metryki, dokladnosc, [k['czas_ms'] for k in klatki])
-    zapisz_wyniki(klatki, metryki, macierz, dokladnosc, os.path.join(FOLDER, "wyniki"))
+    zapisz_wyniki(klatki, metryki, macierz, dokladnosc, os.path.join(FOLDER, "results", "webcam"))
 
 
 if __name__ == "__main__":

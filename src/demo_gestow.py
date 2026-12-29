@@ -20,7 +20,7 @@ Klawisze:
   S - zapisz zrzut klatki (folder zrzuty/)
   Q - wyjście
 
-Uruchomienie:  python demo_gestow.py
+Uruchomienie:  python -m src.demo_gestow
 """
 
 import os
@@ -29,9 +29,9 @@ from collections import deque
 
 import cv2
 
-from hand_detector import HandDetector
-from gesture_recognizer import GestureRecognizer
-from dynamic_gestures import MouseMode, SwipeDetector
+from src.hand_detector import HandDetector
+from src.gesture_recognizer import GestureRecognizer
+from src.dynamic_gestures import MouseMode, SwipeDetector
 
 # Numer kamery: 0 - wbudowana; kamera z telefonu (DroidCam, Iriun, Połącz z telefonem)
 # ma zwykle numer 1 lub 2
@@ -82,7 +82,8 @@ BIALY = (255, 255, 255)
 ZOLTY = (0, 255, 255)
 CZARNY = (0, 0, 0)
 
-FOLDER = os.path.dirname(os.path.abspath(__file__))
+# Katalog główny repozytorium
+FOLDER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def ramka(frame, x0, y0, x1, y1):
