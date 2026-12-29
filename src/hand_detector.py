@@ -38,6 +38,20 @@ MODEL_DIR = _folder_modelu()
 MODEL_PATH = os.path.join(MODEL_DIR, "hand_landmarker.task")
 
 
+def zrodlo_kamery(domyslna=0):
+    """Źródło obrazu z parametru --kamera: numer kamery (0, 1, 2...) albo adres strumienia.
+
+    python -m src.main --kamera 1                              kamera nr 1 (np. telefon)
+    python -m src.main --kamera http://192.168.0.5:8080/video  strumień z aplikacji w telefonie
+    """
+    if "--kamera" in sys.argv:
+        i = sys.argv.index("--kamera")
+        if i + 1 < len(sys.argv):
+            wartosc = sys.argv[i + 1]
+            return int(wartosc) if wartosc.isdigit() else wartosc
+    return domyslna
+
+
 def pobierz_model():
     """Pobiera model detekcji dłoni do folderu models/, jeśli jeszcze go tam nie ma."""
     if os.path.exists(MODEL_PATH):

@@ -221,15 +221,18 @@ def main():
     parser = argparse.ArgumentParser(description="Test skuteczności rozpoznawania gestów")
     parser.add_argument("--klatki", type=int, default=100,
                         help="liczba klatek z wykrytą dłonią na jeden gest (domyślnie 100)")
+    parser.add_argument("--kamera", default=str(KAMERA),
+                        help="numer kamery albo adres strumienia (domyślnie 0)")
     args = parser.parse_args()
+    kamera = int(args.kamera) if args.kamera.isdigit() else args.kamera
     limit = max(10, args.klatki)
 
-    cap = cv2.VideoCapture(KAMERA)
+    cap = cv2.VideoCapture(kamera)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
     cap.set(cv2.CAP_PROP_FPS, 30)
     if not cap.isOpened():
-        print(f"Nie udało się otworzyć kamery nr {KAMERA}. Zmień KAMERA na początku pliku.")
+        print(f"Nie udało się otworzyć kamery: {kamera}. Podaj inną, np.: --kamera 1")
         return
 
     detector = HandDetector(swap_handedness=ZAMIEN_REKI)
@@ -245,11 +248,18 @@ def main():
 
     print(f"Test skuteczności: {len(GESTY)} gestów po {limit} klatek.")
 
+    bledy = 0
     while nr < len(GESTY):
         ok, frame = cap.read()
         if not ok:
-            print("Błąd odczytu z kamery")
-            break
+            # Kamera z telefonu potrzebuje chwili na start i czasem gubi klatki
+            bledy += 1
+            if bledy > 100:
+                print("Błąd odczytu z kamery: brak obrazu przez ok. 5 s")
+                break
+            time.sleep(0.05)
+            continue
+        bledy = 0
 
         frame = cv2.flip(frame, 1)
         frame, hands_data = detector.find_hands(frame)

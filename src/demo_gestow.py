@@ -34,7 +34,7 @@ import cv2
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.hand_detector import HandDetector
+from src.hand_detector import HandDetector, zrodlo_kamery
 from src.gesture_recognizer import GestureRecognizer
 from src.dynamic_gestures import MouseMode, SwipeDetector
 
@@ -330,12 +330,14 @@ def analizuj_klatke(recognizer, mysz, przesuniecie, hands_data, t, stan):
 
 
 def main():
-    cap = cv2.VideoCapture(KAMERA)
+    kamera = zrodlo_kamery(KAMERA)
+    print(f"Kamera: {kamera}  (inna: --kamera N, lista kamer: python -m src.kamery)")
+    cap = cv2.VideoCapture(kamera)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
     cap.set(cv2.CAP_PROP_FPS, 30)
     if not cap.isOpened():
-        print(f"Nie udało się otworzyć kamery nr {KAMERA}. Zmień KAMERA na początku pliku.")
+        print(f"Nie udało się otworzyć kamery: {kamera}. Podaj inną, np.: --kamera 1")
         return
 
     detector = HandDetector(detection_confidence=PEWNOSC, tracking_confidence=PEWNOSC,
@@ -350,11 +352,18 @@ def main():
     fps, licznik, t_fps = 0, 0, time.time()
     print("Demo gestów uruchomione. D - diagnostyka, S - zrzut, Q - wyjście.")
 
+    bledy = 0
     while True:
         ok, frame = cap.read()
         if not ok:
-            print("Błąd odczytu z kamery")
-            break
+            # Kamera z telefonu potrzebuje chwili na start i czasem gubi klatki
+            bledy += 1
+            if bledy > 100:
+                print("Błąd odczytu z kamery: brak obrazu przez ok. 5 s")
+                break
+            time.sleep(0.05)
+            continue
+        bledy = 0
 
         frame = cv2.flip(frame, 1)
         frame, hands_data = detector.find_hands(frame)

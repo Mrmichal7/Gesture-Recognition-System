@@ -2,7 +2,9 @@
 
 GestureControl.exe                  full mode: gestures control the computer
 GestureControl.exe --prezentacja    presentation mode: slides only
+GestureControl.exe --kamera 1       another camera, e.g. a phone (or a stream URL)
 GestureControl.exe --selftest       check the bundle (MediaPipe library and model), no camera
+GestureControl.exe --kamery         list cameras with a preview of each
 """
 import sys
 import traceback
@@ -23,6 +25,11 @@ def selftest():
 def run():
     if "--selftest" in sys.argv:
         selftest()
+        return
+    if "--kamery" in sys.argv:
+        from src.kamery import main as lista_kamer
+        lista_kamer()
+        input("\nNacisnij Enter, aby zamknac okno...")
         return
     from src.main import main
     main()

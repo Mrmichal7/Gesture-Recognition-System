@@ -99,6 +99,8 @@ python -m pytest
 Python 3.14 and a webcam. The hand model downloads to `models/` on first run.
 The entry scripts can also be started with the Run button in VS Code.
 Keys in the preview window: `A` actions on/off, `P` presentation mode, `Q` quit.
+Another camera, e.g. a phone used as a webcam: `--kamera 1`, or a stream address such as `--kamera http://192.168.0.5:8080/video`.
+`python -m src.kamery` (exe: `GestureControl.exe --kamery`) lists the cameras with a preview of each.
 `src.main` performs real actions; moving the physical mouse to a screen corner turns them off.
 
 ## Project structure

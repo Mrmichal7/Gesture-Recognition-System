@@ -33,7 +33,7 @@ import cv2
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.hand_detector import HandDetector
+from src.hand_detector import HandDetector, zrodlo_kamery
 from src.gesture_recognizer import GestureRecognizer
 from src.dynamic_gestures import MouseMode, SwipeDetector
 from src.action_controller import ActionController
@@ -41,6 +41,7 @@ from src.system_actions import SystemActions
 from src.tryb_prezentacji import TrybPrezentacji
 
 # Numer kamery: 0 - wbudowana; kamera z telefonu ma zwykle numer 1 lub 2
+# (albo parametr: --kamera 1, --kamera http://adres-telefonu:8080/video)
 KAMERA = 0
 
 # Ustaw na True, jeśli prawa ręka jest opisywana jako lewa
@@ -58,6 +59,9 @@ TRYB_PREZENTACJI = False
 # Pewność detekcji, gdy program startuje w trybie prezentacji - niższa, bo prowadzący
 # stoi dalej od kamery i dłoń jest na obrazie mała
 PEWNOSC_PREZENTACJI = 0.5
+
+# Ile kolejnych nieudanych odczytów (co 0,05 s) przerywa program: ok. 5 s bez obrazu
+BLEDY_KAMERY = 100
 
 LEGENDA_PREZENTACJI = [
     ("Wskazanie w prawo", "Palec w prawo (0,5 s)", "Nastepny slajd"),
@@ -124,7 +128,9 @@ class GestureControlApp:
     """Główna klasa aplikacji sterującej gestem"""
 
     def __init__(self):
-        self.cap = cv2.VideoCapture(KAMERA)
+        self.kamera = zrodlo_kamery(KAMERA)
+        print(f"Kamera: {self.kamera}  (inna: --kamera N, lista kamer: python -m src.kamery)")
+        self.cap = cv2.VideoCapture(self.kamera)
         self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
         self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
         self.cap.set(cv2.CAP_PROP_FPS, 30)
@@ -262,16 +268,23 @@ class GestureControlApp:
     def run(self):
         """Główna pętla aplikacji"""
         if not self.cap.isOpened():
-            print(f"Nie udało się otworzyć kamery nr {KAMERA}. Zmień KAMERA na początku pliku.")
+            print(f"Nie udało się otworzyć kamery: {self.kamera}. Podaj inną, np.: --kamera 1")
             return
 
         fps, licznik, t_fps = 0, 0, time.time()
+        bledy = 0
         try:
             while True:
                 success, frame = self.cap.read()
                 if not success:
-                    print("Błąd odczytu z kamery")
-                    break
+                    # Kamera z telefonu potrzebuje chwili na start i czasem gubi klatki
+                    bledy += 1
+                    if bledy > BLEDY_KAMERY:
+                        print("Błąd odczytu z kamery: brak obrazu przez ok. 5 s")
+                        break
+                    time.sleep(0.05)
+                    continue
+                bledy = 0
 
                 # Odbicie lustrzane dla intuicyjności
                 frame = cv2.flip(frame, 1)
