@@ -20,21 +20,21 @@ LENGTH = {"index": 1.0, "middle": 1.05, "ring": 0.95, "pinky": 0.8}
 THUMB = {
     "extended": [(0.25, -0.15), (0.45, -0.35), (0.60, -0.55), (0.72, -0.72)],
     "curled": [(0.25, -0.15), (0.35, -0.35), (0.20, -0.50), (0.05, -0.55)],
-    "down": [(0.25, -0.15), (0.40, 0.05), (0.45, 0.30), (0.48, 0.55)],
     "ok": [(0.25, -0.15), (0.45, -0.40), (0.55, -0.70), (0.50, -0.95)],
 }
 INDEX_OK = [(0.42, -1.30), (0.58, -1.25), (0.60, -1.05)]  # index bent to touch the thumb
 
 GESTURES = {
-    # name used by GestureRecognizer: (thumb, set of extended fingers)
-    "Otwarta dlon": ("extended", {"index", "middle", "ring", "pinky"}),
-    "Piesc": ("curled", set()),
-    "Jeden palec": ("curled", {"index"}),
-    "Victory": ("curled", {"index", "middle"}),
-    "Trzy palce": ("curled", {"index", "middle", "ring"}),
-    "Kciuk w gore": ("extended", set()),
-    "Kciuk w dol": ("down", set()),
-    "OK Sign": ("ok", {"middle", "ring", "pinky"}),
+    # name used by GestureRecognizer: (thumb, set of extended fingers, hand rotation in degrees)
+    "Otwarta dlon": ("extended", {"index", "middle", "ring", "pinky"}, 0),
+    "Piesc": ("curled", set(), 0),
+    "Jeden palec": ("curled", {"index"}, 0),
+    "Victory": ("curled", {"index", "middle"}, 0),
+    "Trzy palce": ("curled", {"index", "middle", "ring"}, 0),
+    # Thumb up / down: a fist turned sideways, the thumb pointing up or down
+    "Kciuk w gore": ("extended", set(), -70),
+    "Kciuk w dol": ("extended", set(), 100),
+    "OK Sign": ("ok", {"middle", "ring", "pinky"}, 0),
 }
 
 
@@ -59,9 +59,16 @@ def shape(thumb="curled", extended=(), index=None):
     return points
 
 
+def rotate(points, degrees):
+    """Rotate a shape around the wrist (clockwise on screen)."""
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    return [(x * c - y * s, x * s + y * c) for x, y in points]
+
+
 def gesture_shape(name):
-    thumb, extended = GESTURES[name]
-    return shape(thumb, extended, index=INDEX_OK if name == "OK Sign" else None)
+    thumb, extended, rotation = GESTURES[name]
+    points = shape(thumb, extended, index=INDEX_OK if name == "OK Sign" else None)
+    return rotate(points, rotation)
 
 
 def blend(a, b, f):

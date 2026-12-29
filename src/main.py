@@ -22,11 +22,16 @@ UWAGA: akcje są wykonywane naprawdę (przewijanie, głośność, kliknięcia, z
 Zabezpieczenie: przesunięcie fizycznej myszy w róg ekranu wyłącza akcje.
 """
 
+import os
 import sys
 import time
 from collections import deque
 
 import cv2
+
+# Uruchomienie pliku bezpośrednio (np. przyciskiem Run w VS Code): dodaj katalog repozytorium do ścieżki
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.hand_detector import HandDetector
 from src.gesture_recognizer import GestureRecognizer

@@ -1,0 +1,41 @@
+name: build-exe
+
+# Builds GestureControl.exe on Windows. Runs on a version tag (v1.0, v1.1, ...)
+# and attaches the exe to a GitHub Release; can also be started by hand (Actions tab).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Download the hand model
+        run: python -m src.hand_detector
+      - name: Build the exe
+        run: python -m PyInstaller --noconfirm GestureControl.spec
+      - name: Self-test the exe
+        run: dist\GestureControl.exe --selftest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GestureControl
+          path: dist/GestureControl.exe
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/GestureControl.exe

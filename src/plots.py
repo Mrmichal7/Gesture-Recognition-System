@@ -37,12 +37,15 @@ def gesture_gallery(path):
                     color=TEAL, linewidth=2.5, solid_capstyle="round")
         xs, ys = zip(*points)
         ax.scatter(xs, ys, s=22, color=INK, zorder=3)
-        ax.scatter([points[8][0]], [points[8][1]], s=70, color=PINK, zorder=4)
+        key = 4 if name.startswith("Kciuk") else 8      # thumb tip or index fingertip
+        ax.scatter([points[key][0]], [points[key][1]], s=70, color=PINK, zorder=4)
         ax.set_title(f"{title}\n", fontsize=13, color=INK, fontweight="bold", pad=0)
         ax.text(0.5, 1.0, action, transform=ax.transAxes, ha="center", va="bottom",
                 fontsize=11, color=MUTED)
-        ax.set_xlim(-1.0, 1.0)
-        ax.set_ylim(0.75, -2.25)
+        cx = (min(xs) + max(xs)) / 2
+        cy = (min(ys) + max(ys)) / 2
+        ax.set_xlim(cx - 1.25, cx + 1.25)
+        ax.set_ylim(cy + 1.45, cy - 1.45)
         ax.set_aspect("equal")
         ax.axis("off")
     fig.suptitle("Static gestures, drawn from the 21 hand landmarks", fontsize=14, color=INK)

@@ -1,5 +1,7 @@
 # Hand Gesture Control: Can a Webcam Replace the Mouse?
 
+[![tests](https://github.com/Mrmichal7/Gesture-Recognition-System/actions/workflows/tests.yml/badge.svg)](https://github.com/Mrmichal7/Gesture-Recognition-System/actions/workflows/tests.yml)
+
 Can an ordinary webcam, with no extra hardware, control a computer reliably enough to use every day?
 We built a real-time system that tracks the hand with MediaPipe, recognises the gesture and turns it
 into a system action: cursor, click and drag, scrolling, volume, media and presentation slides.
@@ -71,6 +73,13 @@ The full technical description, in Polish, is in [`docs/DOKUMENTACJA.md`](docs/D
 | Swipe right / left | next / previous slide |
 | Open hand | none, rest pose |
 
+## Download
+
+Windows: download `GestureControl.exe` from [Releases](https://github.com/Mrmichal7/Gesture-Recognition-System/releases)
+and run it, no Python needed. Add `--prezentacja` to a shortcut for presentation mode.
+The exe is built and self-tested by GitHub Actions on every version tag (`git tag v1.0 && git push origin v1.0`);
+`build_exe.bat` builds it locally.
+
 ## How to run
 
 ```bash
@@ -88,6 +97,7 @@ python -m pytest
 ```
 
 Python 3.14 and a webcam. The hand model downloads to `models/` on first run.
+The entry scripts can also be started with the Run button in VS Code.
 Keys in the preview window: `A` actions on/off, `P` presentation mode, `Q` quit.
 `src.main` performs real actions; moving the physical mouse to a screen corner turns them off.
 
@@ -109,6 +119,9 @@ src/plots.py                charts
 results/                    numbers behind every result above
 tests/                      gesture, timing, mouse and presentation tests
 docs/                       charts and technical documentation (Polish)
+gesture_control.py          entry point of the Windows exe (--selftest checks the bundle)
+GestureControl.spec         PyInstaller build; build_exe.bat builds it on Windows
+.github/workflows/          tests on every push, exe build on version tags
 ```
 
 ## Limitations
@@ -124,9 +137,9 @@ docs/                       charts and technical documentation (Polish)
 
 ## Authors
 
-Michał Jurczak
+Michał Jurczak, Filip Adamczyk, Szymon Barański
 
-Developed for my bachelor thesis, Cracow University of Technology, 2025/2026,
-then refined and extended by Michał Jurczak for Computer Vision project 2026/2027.
+Developed as a team project for my engineering thesis, Cracow University of Technology, 2026/2027,
+then refined and extended by Michał Jurczak.
 
 Hand model: [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker).

@@ -11,6 +11,7 @@ nie wymagają zmian.
 """
 
 import os
+import sys
 import time
 import urllib.request
 
@@ -20,8 +21,20 @@ from mediapipe.tasks.python import BaseOptions, vision
 
 MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
              "hand_landmarker/float16/latest/hand_landmarker.task")
-# Model jest zapisywany w folderze models/ w katalogu głównym repozytorium
-MODEL_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models")
+
+
+def _folder_modelu():
+    """Folder z modelem: models/ w repozytorium albo, w wersji exe, model wbudowany w plik."""
+    if getattr(sys, "frozen", False):
+        wbudowany = os.path.join(getattr(sys, "_MEIPASS", ""), "models")
+        if os.path.exists(os.path.join(wbudowany, "hand_landmarker.task")):
+            return wbudowany
+        # Brak modelu w pliku exe - pobieranie do folderu obok programu
+        return os.path.join(os.path.dirname(sys.executable), "models")
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models")
+
+
+MODEL_DIR = _folder_modelu()
 MODEL_PATH = os.path.join(MODEL_DIR, "hand_landmarker.task")
 
 
@@ -173,3 +186,8 @@ class HandDetector:
 
     def __del__(self):
         self.close()
+
+
+if __name__ == "__main__":
+    # python -m src.hand_detector  ->  pobiera model do folderu models/
+    sys.exit(0 if pobierz_model() else 1)

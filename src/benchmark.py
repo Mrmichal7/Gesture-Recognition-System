@@ -5,7 +5,13 @@ python -m src.benchmark --print  only print the tables
 """
 import argparse
 import csv
+import os
+import sys
 from pathlib import Path
+
+# Uruchomienie pliku bezpośrednio (np. przyciskiem Run w VS Code): dodaj katalog repozytorium do ścieżki
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src import synthetic as syn
 from src.dynamic_gestures import MouseMode

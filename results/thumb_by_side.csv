@@ -1,5 +1,5 @@
 side,thumb_rule,thumb_correct,gesture_correct,poses
-palm,old,136,152,160
-palm,new,160,160,160
-back,old,120,140,160
-back,new,160,160,160
+palm,old,120,132,160
+palm,new,160,156,160
+back,old,108,128,160
+back,new,160,156,160

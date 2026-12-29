@@ -5,6 +5,10 @@ models/*
 # Screenshots from the demo
 zrzuty/
 
+# PyInstaller output
+build/
+dist/
+
 # Python
 .venv/
 venv/
