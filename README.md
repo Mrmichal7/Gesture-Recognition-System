@@ -4,6 +4,12 @@ Can an ordinary webcam, with no extra hardware, control a computer reliably enou
 We built a real-time system that tracks the hand with MediaPipe, recognises the gesture and turns it
 into a system action: cursor, click and drag, scrolling, volume, media and presentation slides.
 
+This repository is based on my engineering thesis at the Cracow University of Technology,
+*System rozpoznawania gestów dłoni w czasie rzeczywistym z wykorzystaniem kamery, MediaPipe, OpenCV
+i PyAutoGUI* (Real-time hand gesture recognition with a camera, MediaPipe, OpenCV and PyAutoGUI).
+After the thesis I refined and extended it: the code is now a package, every result is reproducible
+from one command, and the gesture, timing, mouse and presentation logic is covered by automated tests.
+
 ![The 8 static gestures, drawn from the 21 hand landmarks](docs/gestures.png)
 
 ## Key results
@@ -12,12 +18,14 @@ into a system action: cursor, click and drag, scrolling, volume, media and prese
 
 | Thumb rule | Thumb state correct | Gesture correct |
 |---|---|---|
-| Old: x-coordinate + hand label | 256 / 320 (80%) | 292 / 320 (91%) |
-| New: projection on the palm axis | **320 / 320** | **320 / 320** |
+| Old: x-coordinate + hand label | 228 / 320 (71%) | 260 / 320 (81%) |
+| New: projection on the palm axis | **320 / 320** | **312 / 320 (97.5%)** |
 
-- **The old thumb rule failed when the back of the hand faced the camera** (120 / 160 correct).
-  The new rule measures the thumb along the palm (index base minus pinky base), so the side of the hand
-  and the hand label no longer matter.
+- **The old thumb rule failed when the back of the hand faced the camera** (108 / 160 correct) and when
+  the fist was turned sideways for thumb up or down. The new rule measures the thumb along the palm
+  (index base minus pinky base), so the side of the hand and the hand label no longer matter.
+- **The 8 remaining misses are all thumb down** with the fist tilted 20° from sideways: the curled fingers
+  then look extended to the finger rule.
 - **A pinch no longer drags the cursor off target.** During a fast pinch the fingertip moves 43.5% of
   the screen height. Our cursor moves 5.7%:
 
@@ -109,14 +117,16 @@ docs/                       charts and technical documentation (Polish)
   robustness to hand side, angle and distance, not accuracy on real camera images. A webcam accuracy
   test is included (`src.test_skutecznosci`).
 - One hand is tracked. Gestures are classified with geometric rules, not a trained model.
+- Thumb down works only with the fist held roughly sideways (about ±10° in our poses).
 - MediaPipe can swap the left/right label when the back of the hand faces the camera; classification
   does not use this label.
 - Detection depends on lighting and camera quality.
 
 ## Authors
 
-Michał Jurczak, Filip Adamczyk, Szymon Barański
+Michał Jurczak
 
-Team engineering project, Cracow University of Technology, 2026/2027.
+Developed for my bachelor thesis, Cracow University of Technology, 2025/2026,
+then refined and extended by Michał Jurczak for Computer Vision project 2026/2027.
 
 Hand model: [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker).
