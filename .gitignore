@@ -21,3 +21,8 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Pliki lokalne, poza repozytorium
+dokumentacja/
+*.pptx
+*.docx
